@@ -17,11 +17,17 @@
 - 階段 3 新頁與新段落（4.1、4.2、4.3、4.7）：已完成並發布。另新增 windy-place.html（去有風的地方，2026-10-03 發布）；cases.html 媒體報導區升級三向度與創辦人專訪引言（2026-10-03 發布）。
 - 幸福誌「幸福餐桌」分類已上架 12 篇系列文章（繁簡雙版），並定下文章排版與封面標題規則（見第 8 節 2026-10-06）。
 - 階段 4 觀察期：進行中，約一週。
-- 階段 5 切換到 daoissimple.com（第 5 節）：進行中，每一步需簡家旗同意。
+- 階段 5 切換到 daoissimple.com（第 5 節）：**2026-11-30 正式切換完成（5.9）**，進入 5.12 的兩週觀察期（到 2026-12-14）。
 - 5.2、5.3、5.3b、5.4、5.5、5.7 已完成；daoissimple-site 已部署到 daoissimple-site.jianchiachi.workers.dev（2026-11-24）。
 - 2026-11-24 決定合併為 Jianchiachi 單一帳號，第 5 節改為 Service binding 版；網域移轉排在 2026-12-04（5.13）。
 - 2026-11-30 5.13 網域移轉完成：daoissimple.com 在 Jianchiachi 帳號為 Active，到期 2028-03-01、自動續約開啟；webmail 正常。付款方式待簡家旗在計費頁確認；第 7 步清理待做。
-- 2026-11-30 發現舊站 daoissimple.com 已顯示 Bluehost 的「Not Found」（hii.hdv.mybluehost.me 仍打得開），決定提早切換（見第 8 節）。5.6 兩頁、舊文章暫時轉址、5.8 的設定已在 early-cutover 分支，待發布。
+- 2026-11-30 發現舊站 daoissimple.com 已顯示 Bluehost 的「Not Found」（hii.hdv.mybluehost.me 仍打得開），決定提早切換（見第 8 節）。5.6 兩頁、舊文章暫時轉址、5.8（new.daoissimple.com）已發布，簡家旗測過 5.11 清單無誤。
+- 2026-11-30 5.9 正式切換完成：
+  - 切換前先調整 DNS：webmail、cpanel 由 CNAME 改為 A 50.87.170.127（代理）、ftp 改為 A（不代理）；刪除指向根網域的 MX 10；之後刪除根網域指向 Bluehost 的 A 紀錄。原狀與回退步驟見 docs/rollback.md。
+  - daoissimple-site 掛上 daoissimple.com（custom domain）；executive-table 的 BRAND_SITE_URL 改為 https://daoissimple.com/。
+  - www 的 CNAME 保留，以 Redirect Rule 301 到 https://daoissimple.com；Web Analytics 已加入 daoissimple.com。
+  - 簡家旗在正式網址照 5.11 清單測過，全部無誤。
+- 還沒做：5.12（2026-12-14 觀察期結束後，GitHub Pages 改成轉址頁）；5.6 法律頁的待確認項目；Jianchiachi 帳號計費頁的付款方式；5.13 第 7 步清理；archive/wordpress/README.md 列的 16 個舊頁面去處、16 個留在 Bluehost 的影音與 PDF（Bluehost 2027-02-26 到期前要搬走）。
 - 階段 6 搬 WordPress 文章（第 6 節）：尚未開始。
 
 ---
@@ -270,7 +276,7 @@ _redirects 只在 cloudflare 模式複製進 _site/：
 2. site/wrangler.jsonc 加上 "routes": [{ "pattern": "new.daoissimple.com", "custom_domain": true }]，部署後 Cloudflare 自動建立 DNS 紀錄與憑證。
 3. 簡家旗在手機與電腦逐項測試（5.11 清單），另外連續送出 6 次測試來信，確認不會被限流擋下。
 
-### 5.9 正式切換（簡家旗在場）
+### 5.9 正式切換（簡家旗在場）（2026-11-30 完成）
 
 1. 在 Jianchiachi 帳號的 DNS 記下 daoissimple.com 與 www 目前指向 Bluehost 的紀錄（類型、內容、代理狀態），寫進 docs/rollback.md。
 2. 選離峰時段刪除這兩筆紀錄。只刪這兩筆，其他紀錄不動。
@@ -278,6 +284,8 @@ _redirects 只在 cloudflare 模式複製進 _site/：
 4. www.daoissimple.com：新增一筆代理中的 DNS 紀錄，再用 Redirect Rules 把 www 301 到 https://daoissimple.com，保留路徑。
 5. 根目錄 wrangler.jsonc 的 BRAND_SITE_URL 改成 https://daoissimple.com/，部署 executive-table。
 6. 在 Cloudflare Web Analytics 加入 daoissimple.com。
+
+2026-11-30 實際做法與上面的差異：第 2 步只刪根網域的 A 紀錄，www 的 CNAME 保留（第 4 步直接加 Redirect Rule，www 沒有空窗）；刪之前先把 CNAME 指向根網域的 webmail、cpanel、ftp 改成直接指向 Bluehost 的 A 紀錄，並刪掉指向根網域的 MX 10，否則切換後 webmail 打不開、信件可能收不到。紀錄的原狀在 docs/rollback.md。
 
 ### 5.10 回退方法
 
