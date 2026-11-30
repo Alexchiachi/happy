@@ -11,7 +11,10 @@
     "run_worker_first": ["/api/*", "/photos/*"]
   },
   "services": [{ "binding": "API", "service": "executive-table" }],
-  "routes": [{ "pattern": "new.daoissimple.com", "custom_domain": true }],
+  "routes": [
+    { "pattern": "daoissimple.com", "custom_domain": true },
+    { "pattern": "new.daoissimple.com", "custom_domain": true }
+  ],
   "workers_dev": true,
   "preview_urls": true,
   "observability": { "enabled": true }
