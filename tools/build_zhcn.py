@@ -35,7 +35,7 @@ CC = OpenCC("tw2sp")
 
 # 同一個 repo 裡的其他獨立專案，各自有版型與 i18n，不歸這支腳本管。
 # inner-flow（內耗熵值檢測）自己就有一套五語系切換。
-SKIP_DIRS = ("book", "epubqa", "whitepaper", "node_modules", "zh-cn",
+SKIP_DIRS = ("book", "epubqa", "whitepaper", "node_modules", "zh-cn", "_site",  # _site：tools/build_site.sh 的產出
              "eternitychildbooking", "inner-flow", "docs", "tools", "tests",
              "images", "google", "executive-table", "shop", "anning", "cloudshop")  # shop、anning、cloudshop：選購頁與預約頁不做簡體版（noindex、相對路徑讀 products.json、stay.json）；課程頁有自己的簡體建置（executive-table/build_zh_cn.py）
 
@@ -48,7 +48,9 @@ SKIP_FILES = {"inner-flow.html", "404.html"}
 # 幸福誌卡片（journal.html）在簡體版會被拿掉，免得連到不存在的頁。
 # 預設是空的：簡家旗 2026-10-06 決定，幸福餐桌系列文章也照常自動產生簡體版，不擋。
 # 只有簡家旗明說某一頁不要簡體版時，才把路徑（例如 "journal/xxx.html"）加進來。
-TW_ONLY = set()
+# privacy-policy、terms-of-service：Paddle 審核登記的英文法律頁（MOTHER-UPGRADE 5.6），
+# 簡家旗 2026-11-30 決定保留英文原文，所以沒有簡體版。
+TW_ONLY = {"privacy-policy/index.html", "terms-of-service/index.html"}
 
 # zh-cn/ 底下不由這支腳本產生、重建時要保留的項目。
 KEEP_IN_OUT = {"executive-table"}

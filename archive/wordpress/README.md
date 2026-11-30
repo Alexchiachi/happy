@@ -57,7 +57,7 @@ description: "…"                      # 選填，只有 3 篇有
 ## 跟搬家計畫（MOTHER-UPGRADE 第 5 節）有關的事
 
 1. **5.6 隱私權政策與服務條款的 WordPress 原文**，在 `pages/privacy-policy.md` 與 `pages/terms-of-service.md`。
-2. **96 篇文章的舊網址還沒有去處。** 根目錄 `_redirects` 目前只有 9 條頁面轉址。舊文章網址 `/<slug>/`，加上 `old-slug-redirects.txt` 的 75 個中文舊網址，都沒有對應。Bluehost 停用（2027-02-26）後這些網址都會 404。要決定：做成幸福誌頁面、統一轉到 `/journal`，或兩者混用。這件事尚未決定，不要自行處理。
+2. **96 篇文章的舊網址還沒有去處。** 根目錄 `_redirects` 目前只有 9 條頁面轉址。舊文章網址 `/<slug>/`，加上 `old-slug-redirects.txt` 的 75 個中文舊網址，都沒有對應。Bluehost 停用（2027-02-26）後這些網址都會 404。要決定：做成幸福誌頁面、統一轉到 `/journal`，或兩者混用。**2026-11-30 已決定**：提早切換，文章網址先一律 302 暫時轉到 `/journal`，中文舊網址 301 到拼音網址，寫在根目錄 `_redirects`（帶與不帶結尾斜線各一條）。之後某篇做成幸福誌頁面、放在原路徑時，刪掉那篇的轉址。
 3. **`_redirects` 沒涵蓋的舊頁面**：`pages/` 裡下列頁面沒有轉址（那 9 條已涵蓋 guanyuzhenshidewo、anli-yu-renzheng、lianluowo、xingfufuwu、consulting、zuopinji、about-us、yunnandexiangqi、blog）：
    - `privacy-policy`、`terms-of-service`（5.6 要回 200）
    - `home`、`services`、`2026-2`、`7天內重大世界新聞`、`amazon-author-central`、`qiyexingfuguwenzaizuoshenme`、`shenmeshixingfu`、`xingfu-xingwei-yishu`、`xingfunengliangchuandi`

@@ -3,13 +3,13 @@
 給在 Alexchiachi/happy 倉庫工作的 Claude Code 與其他 AI。
 目標：在**現有**品牌站上升級，讓它成為 daoissimple.com 的母體網站，取代 Bluehost 上的 WordPress。不重寫、不換技術、不換設計。
 
-最後更新：2026-11-24　｜　主理人：簡家旗　｜　放置位置：倉庫根目錄（不在 Pages 白名單內，不會上網站）
+最後更新：2026-11-30　｜　主理人：簡家旗　｜　放置位置：倉庫根目錄（不在 Pages 白名單內，不會上網站）
 
 > 這份檔案與 Google 文件「MOTHER-UPGRADE.md」是同一份標準的兩個副本，讓不同的人、不同的 AI 都讀到一樣的內容。
 > 兩邊以 Google 文件為準：<https://docs.google.com/document/d/1LiMWpeURkv9ibVPb4JbR3RJUTN9WTv7bAilVnmJzRmY/edit>。
 > 改了其中一份，要同步另一份，並更新上面的「最後更新」日期。
 
-## 進度（更新於 2026-11-24）
+## 進度（更新於 2026-11-30）
 
 - 階段 0 盤點：已完成。
 - 階段 1 內容真實性清理（第 3 節）：已完成並發布。
@@ -17,10 +17,11 @@
 - 階段 3 新頁與新段落（4.1、4.2、4.3、4.7）：已完成並發布。另新增 windy-place.html（去有風的地方，2026-10-03 發布）；cases.html 媒體報導區升級三向度與創辦人專訪引言（2026-10-03 發布）。
 - 幸福誌「幸福餐桌」分類已上架 12 篇系列文章（繁簡雙版），並定下文章排版與封面標題規則（見第 8 節 2026-10-06）。
 - 階段 4 觀察期：進行中，約一週。
-- 階段 5 切換到 daoissimple.com（第 5 節）：尚未開始，每一步需簡家旗同意。網域已於 2026-11-23 轉入 Cloudflare Registrar（Dadaoissimple 帳號，到期 2028-03-01）。同日第 5 節改為跨帳號轉送做法（見 5.0、5.3b）。
-- 5.3b IP 修正已上線（2026-11-24），PROXY_SECRET 尚未設定。
-- 5.2、5.4、5.5 已完成（2026-11-24），尚未部署到 Cloudflare。5.6 的兩頁法律文字待取得 WordPress 原文。
+- 階段 5 切換到 daoissimple.com（第 5 節）：進行中，每一步需簡家旗同意。
+- 5.2、5.3、5.3b、5.4、5.5、5.7 已完成；daoissimple-site 已部署到 daoissimple-site.jianchiachi.workers.dev（2026-11-24）。
 - 2026-11-24 決定合併為 Jianchiachi 單一帳號，第 5 節改為 Service binding 版；網域移轉排在 2026-12-04（5.13）。
+- 2026-11-30 5.13 網域移轉完成：daoissimple.com 在 Jianchiachi 帳號為 Active，到期 2028-03-01、自動續約開啟；webmail 正常。付款方式待簡家旗在計費頁確認；第 7 步清理待做。
+- 2026-11-30 發現舊站 daoissimple.com 已顯示 Bluehost 的「Not Found」（hii.hdv.mybluehost.me 仍打得開），決定提早切換（見第 8 節）。5.6 兩頁、舊文章暫時轉址、5.8 的設定已在 early-cutover 分支，待發布。
 - 階段 6 搬 WordPress 文章（第 6 節）：尚未開始。
 
 ---
@@ -246,9 +247,13 @@ _redirects 只在 cloudflare 模式複製進 _site/：
 
 /consulting/ 那條於 2026-11-24 決定導到 services.html 的 id="consulting"；若尚未加入，與 5.4 待補一起做。頁面去向表上「待查」的 8 個頁面先不加。
 
-### 5.6 Paddle 審核過的網址（待做）
+2026-11-30 補充：實測不帶結尾斜線的舊網址（例如 /lianluowo）會 404，所以每條都加上不帶斜線的寫法。舊 WordPress 文章 96 篇先一律 302 暫時轉到 /journal；75 個中文舊網址 301 到現在的拼音網址（來源 archive/wordpress/）。共 360 條。archive/wordpress/README.md 列的其他 16 個舊頁面還沒有去處，待決定。
+
+### 5.6 Paddle 審核過的網址（2026-11-30 完成初稿，待簡家旗逐段確認）
 
 /privacy-policy/ 與 /terms-of-service/ 必須回應 200，不能是轉址。以 WordPress 現行原文為底建立兩頁，只改付款說明（台灣轉帳、貨到付款、LINE；國際 Gumroad；軟體訂閱 Paddle）；原文沒寫的不補，疑問用 HTML 註解標出，由簡家旗逐段確認。需用「happy（大道至簡網站）」環境才讀得到原文。
+
+2026-11-30：原文改從 archive/wordpress/pages/ 取得。簡家旗決定保留英文原文，兩頁不做簡體版（tools/build_zhcn.py 的 TW_ONLY）。待確認處用 `<!-- 待簡家旗確認：… -->` 標在 privacy-policy/index.html 與 terms-of-service/index.html 裡。
 
 ### 5.7 自動部署與預覽網址
 
@@ -363,6 +368,7 @@ Bluehost 保留到 2027-02-26，這段期間隨時可以回退。
 | 2026-10-06 | 封面標題三項規則（`DESIGN.md`、`journal/_template.html`）：一、壓在照片上的標題用較深的暗罩，標題區最亮處對比要在 4.5:1 以上（全站量過，最差 4.83:1）；二、標題平常白色，滑鼠移上、手指按住或鍵盤聚焦時變亮金色 `#F2D27A`（簡家旗決定），整站共用；三、標題字級依封面寬度自動縮，不折出單獨一個字，每個標題帶 `--n`，新增文章後執行 `python3 tools/set_title_fit.py --write` 再跑 `tools/build_zhcn.py`。 |
 | 2026-11-23 | 網域已轉入 Cloudflare Registrar（Dadaoissimple 帳號，到期 2028-03-01）；第 5 節改為跨帳號：網站 Worker 建在 Dadaoissimple 帳號，/api 等用 fetch 轉送到 executive-table（Jianchiachi 帳號），executive-table 加 X-Proxy-Secret／X-Client-IP 的 IP 修正（5.3b）；後台不經轉送，照舊用 workers.dev 網址；切換目標改為 12 月中。 |
 | 2026-11-24 | 合併為單一帳號：daoissimple.com 用帳號間移轉併入 Jianchiachi 帳號（2026-12-04 起，見 5.13）；網站 Worker 建在 Jianchiachi 帳號，改用 Service binding 呼叫 executive-table，取消公開網址轉送與 PROXY_SECRET。 |
+| 2026-11-30 | 舊站已失效（Bluehost 回 Not Found），決定提早切換，不修舊站。舊文章網址先一律 302 轉到幸福誌，之後逐篇做成頁面時再移除該條轉址。Paddle 用的兩頁法律文字保留英文原文，不做簡體版。 |
 
 新決定加在表格最下方，並同步更新第 2 節事實表。
 
