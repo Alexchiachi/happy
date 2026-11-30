@@ -270,7 +270,7 @@ _redirects 只在 cloudflare 模式複製進 _site/：
 - Token：先沿用 worker.yml 部署 executive-table 的那組 Secrets（同帳號）。若權限不足（例如不能建立新 Worker），由簡家旗在 Jianchiachi 帳號用「Edit Cloudflare Workers」範本另建一把，帳戶資源選 Jianchiachi 帳號。
 - 預覽網址上的表單會被 executive-table 的來源檢查擋下，屬正常；表單在 5.8 的 new.daoissimple.com 測。
 
-### 5.8 先用 new.daoissimple.com 實測（需 5.13 網域移轉完成）
+### 5.8 先用 new.daoissimple.com 實測（2026-11-30 完成）
 
 1. 根目錄 wrangler.jsonc 的 ALLOWED_ORIGINS 加入 https://daoissimple.com,https://new.daoissimple.com，保留 github.io，由 worker.yml 部署 executive-table。
 2. site/wrangler.jsonc 加上 "routes": [{ "pattern": "new.daoissimple.com", "custom_domain": true }]，部署後 Cloudflare 自動建立 DNS 紀錄與憑證。
@@ -310,7 +310,7 @@ Bluehost 保留到 2027-02-26，這段期間隨時可以回退。
 
 觀察兩週無誤後，把 pages.yml 改成只發布一組轉址頁：每個舊頁面一個小檔，含 canonical 指向 daoissimple.com 同路徑，並立即導向。倉庫仍是唯一原始碼。
 
-### 5.13 網域移轉到 Jianchiachi 帳號（簡家旗操作，2026-12-04 起）
+### 5.13 網域移轉到 Jianchiachi 帳號（簡家旗操作，2026-11-30 提前完成）
 
 1. Dadaoissimple 帳號：daoissimple.com → DNS → 記錄 → 匯出，存下檔案；確認 DNSSEC 是關閉的。
 2. Dadaoissimple 帳號：網域註冊 → 管理網域 → daoissimple.com，確認註冊人信箱已驗證、沒有鎖定或待處理的狀態。
