@@ -34,6 +34,7 @@
 - 還沒做：5.12（2026-12-14 觀察期結束後，GitHub Pages 改成轉址頁）；5.6 法律頁的待確認項目；Jianchiachi 帳號計費頁的付款方式；5.13 第 7 步清理；archive/wordpress/README.md 列的 16 個舊頁面去處、16 個留在 Bluehost 的影音與 PDF（Bluehost 2027-02-26 到期前要搬走）。
 - 2026-12-01 英文版第一期上線：daoissimple.com/en/，以英文書《The Architecture of Inner Flow》為核心的單頁（書、實證、作者、60 分鐘諮詢 US$1,500、五本英文書與中文書書封、寫信），作者名統一為 Chien Chia-Chi。文案正本為雲端硬碟「大道至簡 英文網頁專案」的 v4 文件。中文首頁頁尾加 English 連結；英文服務條款作者名同步。下一步：英文版內耗檢測＋AI 報告作為 Paddle 軟體產品（另開工作）。
 - 2026-12-01 英文頁 About the Author 加上肖像（en-portrait）已發布。同日發布三項：英文隱私權政策與服務條款的網站網址由 hii.hdv.mybluehost.me 改為 https://daoissimple.com（5.6，其餘待確認項目仍待簡家旗回覆）；繁簡各頁導覽列在「简体／繁體」之後加 English，連到 /en/（由 tools/build_zhcn.py 統一加上）；中文隱私權政策的網站主機改為 Cloudflare（Workers），GitHub Pages 只列為舊網址主機，開頭註明 daoissimple.com，更新日期 2026-12-01。
+- 2026-12-01 再發布兩項：英文法律頁生效日期 2027-01-01、付款寫明 LINE Pay 與國際幸福諮詢顧問走 Gumroad、隱私權政策補列 LINE、銀行、物流業者（5.6 剩 Gumroad 客服與台灣訂單付款問題聯絡方式兩項待確認）；英文頁諮詢段落加 Gumroad 預約連結（chiachichien.gumroad.com/l/1on1-consulting，中英文同一頁）。
 - 階段 6 搬 WordPress 文章（第 6 節）：尚未開始。
 
 ---
@@ -385,6 +386,7 @@ Bluehost 保留到 2027-02-26，這段期間隨時可以回退。
 | 2026-11-24 | 合併為單一帳號：daoissimple.com 用帳號間移轉併入 Jianchiachi 帳號（2026-12-04 起可做，見 5.13）；網站 Worker 建在 Jianchiachi 帳號，改用 Service binding 呼叫 executive-table，取消公開網址轉送與 PROXY_SECRET。原因：Dadaoissimple 帳號建不出可建立 Worker 的 Token，部署失敗；兩個帳號也讓架構多一層補丁。 |
 | 2026-11-30 | 舊站已失效（Bluehost 回 Not Found，hii.hdv.mybluehost.me 仍打得開），決定提早切換，不修舊站。舊文章網址先一律 302 轉到幸福誌，之後逐篇做成頁面時再移除該條轉址。Paddle 用的兩頁法律文字保留英文原文，不做簡體版。同日完成 5.8 與 5.9 正式切換。 |
 | 2026-12-01 | 英文法律頁網址改為 https://daoissimple.com；繁簡導覽列加 English（連到英文頁，沒有對應英文頁的連 /en/）；中文隱私權政策網站主機改為 Cloudflare。三項同日發布。 |
+| 2026-12-01 | 國際幸福諮詢顧問（US$1,500，60 分鐘）走 Gumroad，英文頁放預約連結；LINE 付款指 LINE Pay；英文法律頁 2027-01-01 生效，Paddle 本月不送審、準備好再申請；深度報告尚未販售，之後走 Paddle。 |
 
 新決定加在表格最下方，並同步更新第 2 節事實表。
 
