@@ -34,7 +34,7 @@
 - 還沒做：5.12（2026-12-14 觀察期結束後，GitHub Pages 改成轉址頁）；5.6 法律頁的待確認項目；Jianchiachi 帳號計費頁的付款方式；5.13 第 7 步清理；archive/wordpress/README.md 列的 16 個舊頁面去處、16 個留在 Bluehost 的影音與 PDF（Bluehost 2027-02-26 到期前要搬走）。
 - 2026-12-01 英文版第一期上線：daoissimple.com/en/，以英文書《The Architecture of Inner Flow》為核心的單頁（書、實證、作者、60 分鐘諮詢 US$1,500、五本英文書與中文書書封、寫信），作者名統一為 Chien Chia-Chi。文案正本為雲端硬碟「大道至簡 英文網頁專案」的 v4 文件。中文首頁頁尾加 English 連結；英文服務條款作者名同步。下一步：英文版內耗檢測＋AI 報告作為 Paddle 軟體產品（另開工作）。
 - 2026-12-01 英文頁 About the Author 加上肖像（en-portrait）已發布。同日發布三項：英文隱私權政策與服務條款的網站網址由 hii.hdv.mybluehost.me 改為 https://daoissimple.com（5.6，其餘待確認項目仍待簡家旗回覆）；繁簡各頁導覽列在「简体／繁體」之後加 English，連到 /en/（由 tools/build_zhcn.py 統一加上）；中文隱私權政策的網站主機改為 Cloudflare（Workers），GitHub Pages 只列為舊網址主機，開頭註明 daoissimple.com，更新日期 2026-12-01。
-- 2026-12-01 再發布兩項：英文法律頁生效日期 2027-01-01、付款寫明 LINE Pay 與國際幸福諮詢顧問走 Gumroad、隱私權政策補列 LINE、銀行、物流業者（5.6 剩 Gumroad 客服與台灣訂單付款問題聯絡方式兩項待確認）；英文頁諮詢段落加 Gumroad 預約連結（chiachichien.gumroad.com/l/1on1-consulting，中英文同一頁）。
+- 2026-12-01 再發布兩項：英文法律頁生效日期 2027-01-01、付款寫明 LINE Pay 與國際幸福諮詢顧問走 Gumroad、隱私權政策補列 LINE、銀行、物流業者（5.6 剩 Gumroad 客服與台灣訂單付款問題聯絡方式兩項待確認）；英文頁諮詢段落加 Gumroad 預約連結（chiachichien.gumroad.com/l/1on1-consulting，中英文同一頁）。中文隱私權政策：深度報告改為「尚未開放購買，之後由 Paddle 處理」，Gumroad 改為國際幸福諮詢顧問的付款處理。
 - 階段 6 搬 WordPress 文章（第 6 節）：尚未開始。
 
 ---
