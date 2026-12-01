@@ -2185,6 +2185,39 @@ body.region-taiwan .theme-han { color: var(--accent); }
   .books-grid { grid-template-columns: 1fr; gap: var(--s-3); }
 }
 
+/* --- 英文首頁（en/）：開場書封與書單 ---
+   開場：電腦左字右書封；手機書封放在大標與購買按鈕之間（grid-template-areas 換位置）。
+   書單：沿用 .book-card，書封照原比例顯示不裁切（KDP 書封約 1:1.5–1:1.6），一律放進 2:3 框、contain。 */
+.en-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-areas: "text cover" "actions cover";
+  column-gap: var(--s-6);
+  align-items: center;
+}
+.en-hero-text { grid-area: text; }
+.en-hero-actions { grid-area: actions; align-self: start; }
+.en-hero-cover { grid-area: cover; justify-self: end; width: 100%; max-width: 300px; }
+.en-hero-cover img, .en-hero-cover picture { display: block; width: 100%; height: auto; }
+.en-hero-cover img { border: 1px solid var(--line); }
+:root:lang(en) .en-hero .hero-title { font-size: clamp(3rem, 6.2vw, 5.6rem); line-height: 1.08; }
+@media (max-width: 760px) {
+  .en-hero { grid-template-columns: 1fr; grid-template-areas: "text" "cover" "actions"; }
+  .en-hero-cover { justify-self: start; max-width: 220px; margin: var(--s-2) 0 var(--s-1); }
+}
+.en-books { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.en-books .book-cover-wrap { aspect-ratio: 2 / 3; }
+.en-books .book-cover-wrap picture { display: block; width: 100%; height: 100%; }
+.en-books .book-cover-wrap img { object-fit: contain; }
+.en-books .book-meta { font-size: 0.72rem; letter-spacing: 0.12em; }
+.en-books .book-title { font-size: 1.35rem; }
+@media (max-width: 900px) {
+  .en-books { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); }
+  .en-books .book-card { padding: var(--s-2); }
+  .en-books .book-title { font-size: 1.1rem; }
+  .en-books .book-subtitle { font-size: 0.8rem; }
+}
+
 /* --- Founder Narrative Grid --- */
 .founder-narrative-grid {
   display: grid;
