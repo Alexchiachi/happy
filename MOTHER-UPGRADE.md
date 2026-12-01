@@ -3,13 +3,13 @@
 給在 Alexchiachi/happy 倉庫工作的 Claude Code 與其他 AI。
 目標：在**現有**品牌站上升級，讓它成為 daoissimple.com 的母體網站，取代 Bluehost 上的 WordPress。不重寫、不換技術、不換設計。
 
-最後更新：2026-11-30　｜　主理人：簡家旗　｜　放置位置：倉庫根目錄（不在 Pages 白名單內，不會上網站）
+最後更新：2026-12-01　｜　主理人：簡家旗　｜　放置位置：倉庫根目錄（不在 Pages 白名單內，不會上網站）
 
 > 這份檔案與 Google 文件「MOTHER-UPGRADE.md」是同一份標準的兩個副本，讓不同的人、不同的 AI 都讀到一樣的內容。
 > 兩邊以 Google 文件為準：<https://docs.google.com/document/d/1LiMWpeURkv9ibVPb4JbR3RJUTN9WTv7bAilVnmJzRmY/edit>。
 > 改了其中一份，要同步另一份，並更新上面的「最後更新」日期。
 
-## 進度（更新於 2026-11-30）
+## 進度（更新於 2026-12-01）
 
 - 階段 0 盤點：已完成。
 - 階段 1 內容真實性清理（第 3 節）：已完成並發布。
@@ -33,6 +33,7 @@
   - 簡家旗在正式網址照 5.11 清單測過，全部無誤。
 - 還沒做：5.12（2026-12-14 觀察期結束後，GitHub Pages 改成轉址頁）；5.6 法律頁的待確認項目；Jianchiachi 帳號計費頁的付款方式；5.13 第 7 步清理；archive/wordpress/README.md 列的 16 個舊頁面去處、16 個留在 Bluehost 的影音與 PDF（Bluehost 2027-02-26 到期前要搬走）。
 - 2026-12-01 英文版第一期上線：daoissimple.com/en/，以英文書《The Architecture of Inner Flow》為核心的單頁（書、實證、作者、60 分鐘諮詢 US$1,500、五本英文書與中文書書封、寫信），作者名統一為 Chien Chia-Chi。文案正本為雲端硬碟「大道至簡 英文網頁專案」的 v4 文件。中文首頁頁尾加 English 連結；英文服務條款作者名同步。下一步：英文版內耗檢測＋AI 報告作為 Paddle 軟體產品（另開工作）。
+- 2026-12-01 英文頁 About the Author 加上肖像（en-portrait）已發布。同日發布三項：英文隱私權政策與服務條款的網站網址由 hii.hdv.mybluehost.me 改為 https://daoissimple.com（5.6，其餘待確認項目仍待簡家旗回覆）；繁簡各頁導覽列在「简体／繁體」之後加 English，連到 /en/（由 tools/build_zhcn.py 統一加上）；中文隱私權政策的網站主機改為 Cloudflare（Workers），GitHub Pages 只列為舊網址主機，開頭註明 daoissimple.com，更新日期 2026-12-01。
 - 階段 6 搬 WordPress 文章（第 6 節）：尚未開始。
 
 ---
@@ -238,7 +239,7 @@ executive-table 的七個表單端點改用 clientIp(request, env)：帶正確 X
 
 原始檔不動，只在 cloudflare 模式改寫 _site/ 裡的副本：https://alexchiachi.github.io/happy/ 換成 https://daoissimple.com/，屬性值開頭的 /happy/ 換成 /。簡體轉換與 sitemap 工具讀 SITE_ORIGIN，預設維持 github.io。
 
-待補（2026-11-24 交代）：cloudflare 模式下，站內連結、canonical、hreflang、og:url、sitemap.xml 的 .html 去掉，每頁 canonical 與 sitemap 網址都要直接回 200、不經轉址；eternitychildbooking/manual.html 與 inner-flow/index.html 兩處顯示用的舊網址一併改寫。
+（2026-12-01 確認已完成：tools/rewrite_site_urls.py 規則 3 已去掉 .html。）原交代（2026-11-24）：cloudflare 模式下，站內連結、canonical、hreflang、og:url、sitemap.xml 的 .html 去掉，每頁 canonical 與 sitemap 網址都要直接回 200、不經轉址；eternitychildbooking/manual.html 與 inner-flow/index.html 兩處顯示用的舊網址一併改寫。
 
 ### 5.5 舊 WordPress 網址轉址（已完成 2026-11-24）
 
@@ -383,6 +384,7 @@ Bluehost 保留到 2027-02-26，這段期間隨時可以回退。
 | 2026-11-23 | 網域已轉入 Cloudflare Registrar（Dadaoissimple 帳號，到期 2028-03-01）；第 5 節改為跨帳號：網站 Worker 建在 Dadaoissimple 帳號，/api 等用 fetch 轉送到 executive-table（Jianchiachi 帳號），executive-table 加 X-Proxy-Secret／X-Client-IP 的 IP 修正（5.3b）；後台不經轉送，照舊用 workers.dev 網址；切換目標改為 12 月中。 |
 | 2026-11-24 | 合併為單一帳號：daoissimple.com 用帳號間移轉併入 Jianchiachi 帳號（2026-12-04 起可做，見 5.13）；網站 Worker 建在 Jianchiachi 帳號，改用 Service binding 呼叫 executive-table，取消公開網址轉送與 PROXY_SECRET。原因：Dadaoissimple 帳號建不出可建立 Worker 的 Token，部署失敗；兩個帳號也讓架構多一層補丁。 |
 | 2026-11-30 | 舊站已失效（Bluehost 回 Not Found，hii.hdv.mybluehost.me 仍打得開），決定提早切換，不修舊站。舊文章網址先一律 302 轉到幸福誌，之後逐篇做成頁面時再移除該條轉址。Paddle 用的兩頁法律文字保留英文原文，不做簡體版。同日完成 5.8 與 5.9 正式切換。 |
+| 2026-12-01 | 英文法律頁網址改為 https://daoissimple.com；繁簡導覽列加 English（連到英文頁，沒有對應英文頁的連 /en/）；中文隱私權政策網站主機改為 Cloudflare。三項同日發布。 |
 
 新決定加在表格最下方，並同步更新第 2 節事實表。
 
