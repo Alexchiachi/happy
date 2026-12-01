@@ -101,6 +101,17 @@ def lang_switch_li(rel_to_other, label, hreflang):
             % (rel_to_other, hreflang, hreflang, label))
 
 
+def lang_items(rel_to_other, label, hreflang, en_href):
+    """導覽列最後的語言切換：先另一種中文，再 English（簡家旗 2026-12-01 決定放進導覽列）。
+    English 連到對應的英文頁；沒有對應英文頁的，連英文首頁。"""
+    return (lang_switch_li(rel_to_other, label, hreflang)
+            + "\n    " + lang_switch_li(en_href, "English", "en"))
+
+
+def en_href(rel):
+    return EN_PAGES.get(rel, "en/index.html")
+
+
 def strip_lang_switch(html):
     return re.sub(r'\s*<li class="lang-switch">.*?</li>', "", html, flags=re.S)
 
@@ -200,12 +211,12 @@ def main():
         zh = html.replace('<link rel="canonical"',
                           alternates(rel).lstrip("\n") + '\n  <link rel="canonical"', 1)
         zh = zh.replace("</ul>\n  </nav>",
-                        "  " + lang_switch_li(up + "zh-cn/" + rel, "简体", "zh-Hans")
+                        "  " + lang_items(up + "zh-cn/" + rel, "简体", "zh-Hans", up + en_href(rel))
                         + "\n  </ul>\n  </nav>", 1)
         if "lang-switch" not in zh:      # 縮排不同的頁面用較寬鬆的比對
             zh = re.sub(r"(\n\s*)</ul>",
                         lambda m: m.group(1) + "  "
-                        + lang_switch_li(up + "zh-cn/" + rel, "简体", "zh-Hans")
+                        + lang_items(up + "zh-cn/" + rel, "简体", "zh-Hans", up + en_href(rel))
                         + m.group(1) + "</ul>", zh, count=1)
         src.write_text(zh, encoding="utf-8")
         n_zh += 1
@@ -234,12 +245,12 @@ def main():
                     lambda m: 'url(%s../%simages/' % (m.group(1), m.group(2)), cn)
         # 語言切換指回繁體
         cn = cn.replace("</ul>\n  </nav>",
-                        "  " + lang_switch_li("../" + up + rel, "繁體", "zh-Hant")
+                        "  " + lang_items("../" + up + rel, "繁體", "zh-Hant", "../" + up + en_href(rel))
                         + "\n  </ul>\n  </nav>", 1)
         if "lang-switch" not in cn:
             cn = re.sub(r"(\n\s*)</ul>",
                         lambda m: m.group(1) + "  "
-                        + lang_switch_li("../" + up + rel, "繁體", "zh-Hant")
+                        + lang_items("../" + up + rel, "繁體", "zh-Hant", "../" + up + en_href(rel))
                         + m.group(1) + "</ul>", cn, count=1)
 
         # 語系專屬的內容差異（幣別、報價）

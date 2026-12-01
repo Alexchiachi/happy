@@ -1482,6 +1482,12 @@ a.article-card .img-placeholder { transition: transform var(--dur-ui) ease-out; 
   letter-spacing: 0.12em;
   color: var(--tea);
 }
+/* 中文頁的「English」：用英文標題字型，字距收回（0.12em 套在英文上會變成「E n g l i s h」） */
+.nav-menu .lang-switch a:lang(en) {
+  font-family: "Cormorant Garamond", "Noto Serif TC", serif;
+  font-size: 0.98rem;
+  letter-spacing: 0.06em;
+}
 @media (hover: hover) and (pointer: fine) {
   .nav-menu .lang-switch a:hover { color: var(--ink); }
 }
