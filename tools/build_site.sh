@@ -43,6 +43,9 @@ cp -r images journal zh-cn shop anning cloudshop "$OUT/"
 # Paddle 審核登記的兩頁英文法律文字（MOTHER-UPGRADE 5.6）：網址要直接回 200，不能是轉址
 cp -r privacy-policy terms-of-service "$OUT/"
 
+# 英文版（以英文書為核心的單頁，手寫，不由 build_zhcn.py 產生）
+cp -r en "$OUT/"
+
 # 幸福餐桌專欄：只發布網頁（README 記照片來源，不上網站）
 mkdir "$OUT/happytable"
 cp happytable/*.html "$OUT/happytable/"

@@ -106,6 +106,20 @@ button { font: inherit; cursor: pointer; border: none; background: none; }
 :root:lang(zh-Hans) .article-feature h2,
 :root:lang(zh-Hans) .service-title { letter-spacing: 0.02em; }
 
+/* 英文頁（lang=en：/en/、privacy-policy/、terms-of-service/）
+   中文的字距拉開（0.05–0.15em）套在英文上會變成「P r i v a c y」，所以收回。
+   標題、按鈕、標籤改用 Cormorant Garamond；內文沿用 Noto Serif TC 的拉丁字形。 */
+:root:lang(en) {
+  --font-han: "Cormorant Garamond", "Noto Serif TC", serif;
+}
+:root:lang(en) body { text-wrap: pretty; }
+:root:lang(en) .hero-title { letter-spacing: 0.01em; font-weight: 300; }
+:root:lang(en) .page-hero h1 { letter-spacing: 0.02em; font-weight: 300; }
+:root:lang(en) :is(.h-section, .h-card, .svc-chapter h2, .service-title, .pull-quote q, .article-body h2) { letter-spacing: 0.01em; }
+:root:lang(en) .pull-quote q { font-style: italic; }
+:root:lang(en) :is(.svc-cta, .submit, .svc-table td:first-child, .nav-menu a) { letter-spacing: 0.06em; }
+:root:lang(en) .article-body a:not(.svc-cta) { border-bottom: 1px solid currentColor; }
+
 /* --- Type Scale --- */
 .eyebrow {
   font-family: var(--font-display);

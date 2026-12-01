@@ -64,12 +64,14 @@
     <loc>https://alexchiachi.github.io/happy/index.html</loc>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://alexchiachi.github.io/happy/index.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://alexchiachi.github.io/happy/zh-cn/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexchiachi.github.io/happy/en/index.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alexchiachi.github.io/happy/index.html"/>
   </url>
   <url>
     <loc>https://alexchiachi.github.io/happy/zh-cn/index.html</loc>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://alexchiachi.github.io/happy/index.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://alexchiachi.github.io/happy/zh-cn/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexchiachi.github.io/happy/en/index.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alexchiachi.github.io/happy/index.html"/>
   </url>
   <url>
@@ -509,5 +511,12 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://alexchiachi.github.io/happy/yunnan.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://alexchiachi.github.io/happy/zh-cn/yunnan.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://alexchiachi.github.io/happy/yunnan.html"/>
+  </url>
+  <url>
+    <loc>https://alexchiachi.github.io/happy/en/index.html</loc>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://alexchiachi.github.io/happy/index.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://alexchiachi.github.io/happy/zh-cn/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://alexchiachi.github.io/happy/en/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://alexchiachi.github.io/happy/index.html"/>
   </url>
 </urlset>

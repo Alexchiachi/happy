@@ -37,7 +37,8 @@ CC = OpenCC("tw2sp")
 # inner-flow（內耗熵值檢測）自己就有一套五語系切換。
 SKIP_DIRS = ("book", "epubqa", "whitepaper", "node_modules", "zh-cn", "_site",  # _site：tools/build_site.sh 的產出
              "eternitychildbooking", "inner-flow", "docs", "tools", "tests",
-             "images", "google", "executive-table", "shop", "anning", "cloudshop")  # shop、anning、cloudshop：選購頁與預約頁不做簡體版（noindex、相對路徑讀 products.json、stay.json）；課程頁有自己的簡體建置（executive-table/build_zh_cn.py）
+             "images", "google", "executive-table", "shop", "anning", "cloudshop",
+             "en")  # shop、anning、cloudshop：選購頁與預約頁不做簡體版（noindex、相對路徑讀 products.json、stay.json）；課程頁有自己的簡體建置（executive-table/build_zh_cn.py）
 
 # 舊網址的轉址殼，不做簡體版。
 # 404.html 同理：GitHub Pages 只認根目錄那一份，而且它必須用絕對路徑
@@ -57,7 +58,7 @@ KEEP_IN_OUT = {"executive-table"}
 
 # 這些東西只有根目錄那一份，兩種語系共用。簡體頁在 zh-cn/ 底下，
 # 所以路徑都要多退一層，否則會去找 zh-cn/ 底下不存在的檔案。
-SHARED = ("styles.css", "scripts.js", "images/", "inner-flow/", "inner-flow.html",
+SHARED = ("styles.css", "scripts.js", "images/", "inner-flow/", "inner-flow.html", "en/",
           "shop/", "anning/", "cloudshop/")  # 選購頁與預約頁只有繁體一份，簡體頁連過去（含雲南頁輪播借用的 shop/images/）也要退一層
 
 # 同一個網域上、但不屬於本站的獨立專案。各自有自己的 sitemap，
@@ -108,12 +109,19 @@ def strip_alternates(html):
     return re.sub(r'\s*<link rel="alternate"[^>]*>', "", html)
 
 
+# 有英文版的頁面：繁體頁路徑 → 英文頁路徑。英文頁是手寫的（en/），不是翻譯產生的，
+# 只有真正對應的頁面才互指（目前只有首頁）。
+EN_PAGES = {"index.html": "en/index.html"}
+
+
 def alternates(rel):
-    """兩種語言互指，x-default 指繁體。"""
-    return ('\n  <link rel="alternate" hreflang="zh-Hant" href="%s%s">'
-            '\n  <link rel="alternate" hreflang="zh-Hans" href="%szh-cn/%s">'
-            '\n  <link rel="alternate" hreflang="x-default" href="%s%s">'
-            % (BASE, rel, BASE, rel, BASE, rel))
+    """語言版本互指，x-default 指繁體。"""
+    out = ('\n  <link rel="alternate" hreflang="zh-Hant" href="%s%s">'
+           '\n  <link rel="alternate" hreflang="zh-Hans" href="%szh-cn/%s">'
+           % (BASE, rel, BASE, rel))
+    if rel in EN_PAGES:
+        out += '\n  <link rel="alternate" hreflang="en" href="%s%s">' % (BASE, EN_PAGES[rel])
+    return out + '\n  <link rel="alternate" hreflang="x-default" href="%s%s">' % (BASE, rel)
 
 
 def sitemap(rels):
@@ -132,8 +140,19 @@ def sitemap(rels):
             out.append("    <loc>%s</loc>" % loc)
             out.append('    <xhtml:link rel="alternate" hreflang="zh-Hant" href="%s%s"/>' % (BASE, rel))
             out.append('    <xhtml:link rel="alternate" hreflang="zh-Hans" href="%szh-cn/%s"/>' % (BASE, rel))
+            if rel in EN_PAGES:
+                out.append('    <xhtml:link rel="alternate" hreflang="en" href="%s%s"/>' % (BASE, EN_PAGES[rel]))
             out.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s%s"/>' % (BASE, rel))
             out.append("  </url>")
+    # 英文頁（手寫，不在 pages() 裡）
+    for rel, en in EN_PAGES.items():
+        out.append("  <url>")
+        out.append("    <loc>%s%s</loc>" % (BASE, en))
+        out.append('    <xhtml:link rel="alternate" hreflang="zh-Hant" href="%s%s"/>' % (BASE, rel))
+        out.append('    <xhtml:link rel="alternate" hreflang="zh-Hans" href="%szh-cn/%s"/>' % (BASE, rel))
+        out.append('    <xhtml:link rel="alternate" hreflang="en" href="%s%s"/>' % (BASE, en))
+        out.append('    <xhtml:link rel="alternate" hreflang="x-default" href="%s%s"/>' % (BASE, rel))
+        out.append("  </url>")
     # 獨立專案不列在這裡，它們有自己的 sitemap。
     # 轉址殼（SKIP_FILES）也不列——它是 noindex。
     out.append("</urlset>")
