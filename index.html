@@ -33,7 +33,7 @@
   <!-- 字型 CSS 有 500KB（中文要切成上百段），不讓它擋住畫面：先用系統明體顯示，載完再換 -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+TC:wght@200;300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+TC:wght@200;300;400;500&display=swap"></noscript>
-  <link rel="stylesheet" href="styles.css?v=295d4474">
+  <link rel="stylesheet" href="styles.css?v=d3838e77">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要內容</a>
@@ -45,12 +45,15 @@
   </a>
   <button class="nav-toggle" aria-label="menu">≡</button>
   <ul class="nav-menu">
-    <li><a href="yunnan.html">雲南</a></li>
-    <li><a href="taiwan.html">台灣</a></li>
+    <li class="nav-group">
+      <a href="yunnan.html">選物</a>
+      <ul class="nav-sub">
+        <li><a href="yunnan.html">雲南選物</a></li>
+        <li><a href="taiwan.html">台灣選物</a></li>
+      </ul>
+    </li>
     <li><a href="journal.html">幸福誌</a></li>
-    <li><a href="happytable/index.html">幸福餐桌</a></li>
-    <li><a href="services.html">服務體驗</a></li>
-    <li><a href="executive.html">高階顧問</a></li>
+    <li><a href="services.html">服務</a></li>
     <li><a href="about.html">關於</a></li>
     <li><a href="connect.html">連繫</a></li>
     <li class="lang-switch"><a href="zh-cn/index.html" hreflang="zh-Hans" lang="zh-Hans">简体</a></li>
@@ -68,13 +71,11 @@
       大<span class="accent">道</span>至簡
     </h1>
     <p class="hero-tagline reveal">做幸福的事，讓幸福變成有價值的事。</p>
-    <div class="hero-meta reveal">
-      <span>雲南</span>
-      <span>台灣</span>
-      <span>幸福</span>
+    <div class="hero-actions reveal">
+      <a href="#shop" class="svc-cta">看看選物 →</a>
+      <a href="journal.html" class="hero-link">先讀幸福誌</a>
     </div>
   </div>
-  <div class="hero-scroll">scroll ↓</div>
 </section>
 
 <!-- Pull Quote -->
@@ -85,40 +86,32 @@
   </div>
 </section>
 
-<!-- Three Doors -->
+<!-- Two doors：選物（雲南、台灣是同一個選物系統的兩個產地）、幸福誌 -->
 <section class="section-tight">
   <div class="container">
     <header style="text-align:center; margin-bottom: 4rem;">
-      <div class="eyebrow reveal">Three doors · 三扇門</div>
+      <div class="eyebrow reveal">Two doors · 兩扇門</div>
       <h2 class="h-section reveal" style="margin-top:1rem;">從這裡進來</h2>
     </header>
   </div>
-  <div class="doors">
-    <a href="yunnan.html" class="door reveal">
+  <div class="doors two">
+    <div class="door reveal" id="shop">
       <div>
         <div class="door-num">— 01 —</div>
-        <h3 class="door-title">雲南</h3>
-        <div class="door-en">From the high mountains</div>
+        <h3 class="door-title">選物</h3>
+        <div class="door-en">From the mountains and the island</div>
       </div>
       <div>
-        <p class="door-desc"><span class="s">高山茶、菌菇、香料、織染、銀器。</span><span class="s">彩雲之南的厚度，<br>被一件一件帶回來。</span></p>
-        <span class="door-cta">入山選物 →</span>
+        <p class="door-desc"><span class="s">雲南：高山茶、菌菇、香料、織染、銀器。</span><span class="s">台灣：稻米、海鹽、職人器物、農家蔬果。</span></p>
+        <div class="door-links">
+          <a href="yunnan.html" class="door-cta">雲南選物 →</a>
+          <a href="taiwan.html" class="door-cta taiwan">台灣選物 →</a>
+        </div>
       </div>
-    </a>
-    <a href="taiwan.html" class="door reveal">
-      <div>
-        <div class="door-num">— 02 —</div>
-        <h3 class="door-title">台灣</h3>
-        <div class="door-en">From the island fields</div>
-      </div>
-      <div>
-        <p class="door-desc"><span class="s">稻米、海鹽、職人器物、農家蔬果。</span><span class="s">從稻田裡的餐桌走出來的選物。</span></p>
-        <span class="door-cta">島上選物 →</span>
-      </div>
-    </a>
+    </div>
     <a href="journal.html" class="door reveal">
       <div>
-        <div class="door-num">— 03 —</div>
+        <div class="door-num">— 02 —</div>
         <h3 class="door-title">幸福誌</h3>
         <div class="door-en">Journal of well-being</div>
       </div>
@@ -130,58 +123,21 @@
   </div>
 </section>
 
-<!-- Duet 雲南 × 台灣 -->
+<!-- Services：首頁只讓人知道「有這些」，細節交給服務頁，所以只有一個入口 -->
 <section class="section">
-  <div class="container">
+  <div class="container narrow">
     <header style="text-align:center; margin-bottom: 3rem;">
-      <div class="eyebrow reveal">A dialogue · 對話</div>
-      <h2 class="h-section reveal" style="margin-top:1rem;">兩地的呼吸</h2>
-      <p class="lede reveal" style="margin: 1.5rem auto 0;"><span class="s">雲南與台灣不是兩個分區，<br>而是一場對話。</span><span class="s">山與島，茶與米，霧與光。</span></p>
-    </header>
-    <div class="duet">
-      <div class="duet-side yunnan reveal">
-        <div class="duet-han">雲南</div>
-        <div class="duet-en">Yunnan</div>
-        <p class="duet-tagline">高山的耐心，茶馬的緩慢。</p>
-      </div>
-      <div class="duet-cross reveal">×</div>
-      <div class="duet-side taiwan reveal">
-        <div class="duet-han">台灣</div>
-        <div class="duet-en">Taiwan</div>
-        <p class="duet-tagline">海島的清亮，土地的誠實。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Services -->
-<section class="section">
-  <div class="container">
-    <header style="text-align:center; margin-bottom: 3rem;">
-      <div class="eyebrow reveal">Services · 服務體驗</div>
+      <div class="eyebrow reveal">Services · 服務</div>
       <h2 class="h-section reveal" style="margin-top:1rem;">把幸福做成一件事</h2>
+      <p class="lede reveal" style="margin: 1.5rem auto 0;"><span class="s">四種方式，</span><span class="s">都是讓人坐下來、慢下來，<br>回到真正重要的事。</span></p>
     </header>
-    <div class="services">
-      <a href="services.html#rice-table" class="service reveal">
-        <div class="service-num">01</div>
-        <h3 class="service-title">稻田裡的餐桌</h3>
-        <p class="service-en">Table in the rice field</p>
-        <p class="service-desc"><span class="s">2012 年發起的<br>台灣產地到餐桌引領計畫。</span><span class="s">在田間、海邊、茶園擺起餐桌，<br>把職人主廚帶到土地上。</span></p>
-      </a>
-      <a href="services.html#salon" class="service reveal">
-        <div class="service-num">02</div>
-        <h3 class="service-title">創業者幸福共創沙龍</h3>
-        <p class="service-en">Founders' salon</p>
-        <p class="service-desc"><span class="s">給仍相信慢、相信善、<br>相信本來的創業者。</span><span class="s">我們不教 KPI，我們聊使命。</span></p>
-      </a>
-      <a href="services.html#windy-place" class="service reveal">
-        <div class="service-num">03</div>
-        <h3 class="service-title">去有風的地方</h3>
-        <p class="service-en">Go where the wind blows</p>
-        <p class="service-desc"><span class="s">雲南深度旅遊體驗。</span><span class="s">在昆明、大理、麗江，<br>在有風的小院裡，住下來，慢下來，<br>看見自己。</span></p>
-      </a>
-    </div>
-    <p class="proof-more reveal">給創辦人與高階主管的一對一陪伴，請見<a href="executive.html" style="border-bottom: 1px solid currentColor;">高階顧問</a>。</p>
+    <ul class="svc-list reveal">
+      <li><b>稻田裡的餐桌</b><span>2012 年發起，把職人主廚帶到田間、海邊、茶園。</span></li>
+      <li><b>創業者幸福共創沙龍</b><span>給仍相信慢、相信善的創業者。不教 KPI，聊使命。</span></li>
+      <li><b>去有風的地方</b><span>雲南深度旅遊。在昆明、大理、麗江住下來。</span></li>
+      <li><b>高階顧問</b><span>給創辦人與高階主管的一對一陪伴。</span></li>
+    </ul>
+    <p class="proof-more reveal"><a href="services.html" class="svc-cta">看所有服務 →</a></p>
   </div>
 </section>
 
@@ -195,15 +151,15 @@
     <div class="proof-grid">
       <div class="proof reveal">
         <div class="proof-num">4.4</div>
-        <p class="proof-label"><span class="s">SROI。</span><span class="s">每投入 1 元新台幣，<br>創造 4.4 元社會價值。</span></p>
+        <p class="proof-label"><span class="s">每投入 NT$1，<br>創造 NT$4.4 社會價值（SROI）。</span><span class="s"><a href="cases.html#verify">亞洲第一家通過英國 SVI 認證的<br>農業社會企業</a>。</span></p>
       </div>
       <div class="proof reveal">
         <div class="proof-num">200<small>+</small></div>
-        <p class="proof-label"><span class="s">場稻田裡的餐桌，<br>走過台灣、香港與中國大陸的河北、<br>四川、雲南、河南、湖南。</span></p>
+        <p class="proof-label"><span class="s">場稻田裡的餐桌。</span><span class="s">台灣、香港，與中國大陸的河北、<br>四川、雲南、河南、湖南。</span></p>
       </div>
       <div class="proof reveal">
         <div class="proof-num">14<small>年</small></div>
-        <p class="proof-label">2012 年創辦，持續至今。</p>
+        <p class="proof-label">2012 年至今。</p>
       </div>
     </div>
     <p class="proof-more reveal"><a href="cases.html" class="svc-cta quiet">案例與認證 →</a></p>
@@ -222,40 +178,11 @@
 <!-- Footer -->
 </main>
 
-<footer class="footer">
+<!-- 首頁頁尾只留聯絡方式與法律連結：其他頁面的完整頁尾連結，首頁靠導覽列就夠 -->
+<footer class="footer footer-slim">
   <div class="container">
-    <div class="footer-grid">
-      <div>
-        <div class="footer-brand-name">大道至簡</div>
-        <div class="footer-brand-en">Dao is simple</div>
-        <p class="footer-brand-desc">做幸福的事，讓幸福變成有價值的事。<br>雲南與台灣的好物與生活提案，由簡家旗主理。<br>幸福對話智能體研發中。</p>
-      </div>
-      <div>
-        <h4>選物</h4>
-        <ul>
-          <li><a href="yunnan.html">雲南選物</a></li>
-          <li><a href="taiwan.html">台灣選物</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>內容</h4>
-        <ul>
-          <li><a href="journal.html">幸福誌</a></li>
-          <li><a href="about.html">關於</a></li><li><a href="cases.html">案例與認證</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>連繫</h4>
-        <ul>
-          <li><a href="services.html">服務體驗</a></li><li><a href="executive.html">高階顧問</a></li>
-          <li><a href="connect.html">寫信給我們</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2026 大道至簡 · Dao is simple　·　<a href="privacy.html">隱私權政策</a>　·　<a href="en/index.html" hreflang="en" lang="en">English</a></p>
-      <p>Designed in stillness · 設計於靜處</p>
-    </div>
+    <p class="footer-line"><span class="footer-brand-name">大道至簡</span><a href="connect.html">連繫</a><a href="https://line.me/R/ti/p/@473nnjul" target="_blank" rel="noopener">LINE</a><a href="mailto:dadaoissimple@gmail.com">Email</a><a href="privacy.html">隱私權政策</a><a href="terms-of-service/index.html" hreflang="en" lang="en">Terms</a></p>
+    <p class="footer-copy">© 2026 大道至簡 · Dao is simple</p>
   </div>
 </footer>
 

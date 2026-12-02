@@ -231,7 +231,28 @@ h1, h2, .pull-quote q { text-wrap: balance; }
 }
 .nav-menu a.active { color: var(--ink); }
 
-/* 中尺寸螢幕（iPad / 窄視窗桌機）：8 個項目稍微縮小間距，避免折行或碰撞 */
+/* 「選物」下拉：雲南、台灣收在同一項底下（2026-12 首頁減法，導覽列收成 5 項）。
+   桌機滑過或鍵盤聚焦時展開；手機在 ≡ 選單裡直接列出（見下方 860px 斷點）。
+   上方用 padding 接住滑鼠，游標從「選物」移到子選單時不會中途收起。 */
+.nav-group { position: relative; }
+.nav-sub {
+  list-style: none;
+  position: absolute; top: 100%; left: calc(-1 * var(--s-3));
+  padding-top: var(--s-2);
+  min-width: 9em;
+  opacity: 0; visibility: hidden;
+  transition: opacity var(--dur-ui) ease-out, visibility var(--dur-ui);
+}
+.nav-sub li { background: var(--paper); border: 1px solid var(--line); border-top: none; }
+.nav-sub li:first-child { border-top: 1px solid var(--line); }
+.nav-sub a { display: block; padding: 10px var(--s-3); }
+.nav-sub a::after { left: var(--s-3); right: var(--s-3); bottom: 6px; }
+.nav-group:focus-within .nav-sub { opacity: 1; visibility: visible; }
+@media (hover: hover) and (pointer: fine) {
+  .nav-group:hover .nav-sub { opacity: 1; visibility: visible; }
+}
+
+/* 中尺寸螢幕（iPad / 窄視窗桌機）：稍微縮小間距，避免折行或碰撞 */
 @media (min-width: 861px) and (max-width: 1100px) {
   .nav-menu { gap: 1.25rem; }
   .nav-menu a { font-size: 0.88rem; letter-spacing: 0.08em; }
@@ -301,6 +322,25 @@ h1, h2, .pull-quote q { text-wrap: balance; }
     background: none;
     transform: none;
   }
+  /* 手機：「選物」變成一行小標，雲南、台灣直接列在它底下 */
+  .nav-sub {
+    position: static;
+    opacity: 1; visibility: visible;
+    padding: 0 0 6px var(--s-3);
+    min-width: 0;
+  }
+  .nav-sub li, .nav-sub li:first-child { background: none; border: none; }
+  .nav-sub a { display: flex; padding: 8px 0; min-height: 44px; }
+  .nav-group > a {
+    pointer-events: none;
+    min-height: 0;
+    padding: 14px 0 2px;
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    color: var(--tea);
+  }
+  .nav-group > a.active { font-weight: 400; color: var(--tea); }
+  .nav-group > a.active::after { display: none; }
   .nav-menu .lang-switch {
     margin-top: 6px;
     border-bottom: none;
@@ -374,6 +414,25 @@ h1, h2, .pull-quote q { text-wrap: balance; }
 }
 .hero-meta span:not(:last-child)::after {
   content: "·"; margin-left: var(--meta-gap); color: var(--line);
+}
+/* 首屏出口：一顆主按鈕 + 一個安靜的文字連結（2026-12 首頁減法） */
+.hero-actions {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: var(--s-2) var(--s-4);
+  margin-top: var(--s-5);
+}
+.hero-actions .svc-cta { margin-top: 0; }
+.hero-link {
+  font-family: var(--font-han);
+  font-size: 0.9rem;
+  letter-spacing: 0.25em;
+  color: var(--mist);
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0 4px;
+  transition: color var(--dur-ui) ease-out, border-color var(--dur-ui) ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
 }
 .hero-scroll {
   position: absolute; bottom: var(--s-4); left: 50%; transform: translateX(-50%);
@@ -463,9 +522,18 @@ h1, h2, .pull-quote q { text-wrap: balance; }
   border-bottom: 1px solid var(--tea);
   padding-bottom: 4px;
 }
-.door:nth-child(2) .door-cta { color: var(--moss); border-bottom-color: var(--moss); }
-.door:nth-child(2) .door-num { color: var(--moss); }
-@media (max-width: 860px) { .doors { grid-template-columns: 1fr; } .door { min-height: 360px; } }
+.doors:not(.two) .door:nth-child(2) .door-cta { color: var(--moss); border-bottom-color: var(--moss); }
+.doors:not(.two) .door:nth-child(2) .door-num { color: var(--moss); }
+/* 兩扇門（首頁，2026-12）：選物卡裡放雲南、台灣兩個連結，台灣沿用 moss */
+.doors.two { grid-template-columns: repeat(2, 1fr); }
+.door-links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); }
+.door-links .door-cta { padding-top: 10px; }
+.door-cta.taiwan { color: var(--moss); border-bottom-color: var(--moss); }
+@media (hover: hover) and (pointer: fine) {
+  .door-links .door-cta { transition: color var(--dur-ui) ease-out, border-color var(--dur-ui) ease-out; }
+  .door-links .door-cta:hover { color: var(--ink); border-bottom-color: var(--ink); }
+}
+@media (max-width: 860px) { .doors, .doors.two { grid-template-columns: 1fr; } .door { min-height: 360px; } }
 
 /* ============================================================
    Duet (雲南 × 台灣)
@@ -513,6 +581,16 @@ h1, h2, .pull-quote q { text-wrap: balance; }
 .service-en { font-family: var(--font-display); font-style: italic; color: var(--tea); margin-bottom: var(--s-3); font-size: 0.95rem; letter-spacing: 0.05em; }
 .service-desc { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.75; }
 @media (max-width: 760px) { .services { grid-template-columns: 1fr; } }
+/* 首頁服務清單：名字 + 一行說明，不各自連結，最後只有一個「看所有服務」 */
+.svc-list { list-style: none; border-top: 1px solid var(--line); }
+.svc-list li {
+  display: grid; grid-template-columns: 11em 1fr; gap: var(--s-3);
+  padding: var(--s-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+.svc-list b { font-family: var(--font-han); font-weight: 400; letter-spacing: 0.08em; color: var(--ink); }
+.svc-list span { color: var(--ink-soft); font-size: 0.95rem; }
+@media (max-width: 760px) { .svc-list li { grid-template-columns: 1fr; gap: 4px; } }
 
 /* ============================================================
    Closing Seal (印)
@@ -564,6 +642,14 @@ h1, h2, .pull-quote q { text-wrap: balance; }
   font-size: 0.82rem; color: var(--mist); letter-spacing: 0.05em;
 }
 .footer-bottom p { font-family: var(--font-display); }
+/* 首頁的一行頁尾 */
+.footer-slim { text-align: center; }
+.footer-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: var(--s-2) var(--s-4); }
+.footer-line .footer-brand-name { margin: 0 var(--s-2) 0 0; font-size: 1.1rem; }
+.footer-line a { font-size: 0.92rem; color: var(--ink-soft); padding: 10px 0; }
+.footer-line a:lang(en) { font-family: var(--font-display); letter-spacing: 0.04em; }
+@media (hover: hover) and (pointer: fine) { .footer-line a:hover { color: var(--tea); } }
+.footer-copy { margin-top: var(--s-3); font-family: var(--font-display); color: var(--mist); font-size: 0.85rem; }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > div:first-child { grid-column: 1 / -1; } .footer-bottom { flex-direction: column; gap: var(--s-2); } }
 
 /* ============================================================
