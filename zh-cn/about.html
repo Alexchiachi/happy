@@ -32,7 +32,7 @@
   <!-- 字体 CSS 有 500KB（中文要切成上百段），不让它挡住画面：先用系统明体显示，载完再换 -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+SC:wght@200;300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+SC:wght@200;300;400;500&display=swap"></noscript>
-  <link rel="stylesheet" href="../styles.css?v=295d4474">
+  <link rel="stylesheet" href="../styles.css?v=d3838e77">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -41,12 +41,15 @@
   <a class="nav-brand" href="index.html">大道至简<small>Dao is simple</small></a>
   <button class="nav-toggle" aria-label="menu">≡</button>
   <ul class="nav-menu">
-    <li><a href="yunnan.html">云南</a></li>
-    <li><a href="taiwan.html">台湾</a></li>
+    <li class="nav-group">
+      <a href="yunnan.html">选物</a>
+      <ul class="nav-sub">
+        <li><a href="yunnan.html">云南选物</a></li>
+        <li><a href="taiwan.html">台湾选物</a></li>
+      </ul>
+    </li>
     <li><a href="journal.html">幸福志</a></li>
-    <li><a href="happytable/index.html">幸福餐桌</a></li>
-    <li><a href="services.html">服务体验</a></li>
-    <li><a href="executive.html">高端顾问</a></li>
+    <li><a href="services.html">服务</a></li>
     <li><a href="about.html" class="active">关于</a></li>
     <li><a href="connect.html">连系</a></li>
     <li class="lang-switch"><a href="../about.html" hreflang="zh-Hant" lang="zh-Hant">繁体</a></li>

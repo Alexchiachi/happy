@@ -213,8 +213,10 @@ def main():
         zh = zh.replace("</ul>\n  </nav>",
                         "  " + lang_items(up + "zh-cn/" + rel, "简体", "zh-Hans", up + en_href(rel))
                         + "\n  </ul>\n  </nav>", 1)
-        if "lang-switch" not in zh:      # 縮排不同的頁面用較寬鬆的比對
-            zh = re.sub(r"(\n\s*)</ul>",
+        # 縮排不同的頁面用較寬鬆的比對。要比對「緊接在 </nav> 前」的 </ul>：
+        # 導覽列的「選物」有子選單 .nav-sub，第一個 </ul> 是子選單的結尾，不是主選單。
+        if "lang-switch" not in zh:
+            zh = re.sub(r"(\n\s*)</ul>(?=\s*</nav>)",
                         lambda m: m.group(1) + "  "
                         + lang_items(up + "zh-cn/" + rel, "简体", "zh-Hans", up + en_href(rel))
                         + m.group(1) + "</ul>", zh, count=1)
@@ -248,7 +250,7 @@ def main():
                         "  " + lang_items("../" + up + rel, "繁體", "zh-Hant", "../" + up + en_href(rel))
                         + "\n  </ul>\n  </nav>", 1)
         if "lang-switch" not in cn:
-            cn = re.sub(r"(\n\s*)</ul>",
+            cn = re.sub(r"(\n\s*)</ul>(?=\s*</nav>)",
                         lambda m: m.group(1) + "  "
                         + lang_items("../" + up + rel, "繁體", "zh-Hant", "../" + up + en_href(rel))
                         + m.group(1) + "</ul>", cn, count=1)
