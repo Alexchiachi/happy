@@ -46,6 +46,11 @@ COVERS = {
     "2026-02-three-oclock-tea": "wine_bottle-cart_14",
 }
 
+# 還沒有文章頁、所以不是連結的卡片（journal.html 的 <article class="article-card">）：用卡片標題找
+CARDS_BY_TITLE = {
+    "麗江納西族的扎染：為什麼藍會這樣藍": "wine_painted-bottle_24",
+}
+
 PLACEHOLDER = re.compile(r'(<div class="img-placeholder[^"]*">\n)(\s*)')
 
 
@@ -69,7 +74,7 @@ def add_after(html, start, pic):
 
 def main(check_only):
     used = {}
-    for slug, name in COVERS.items():
+    for slug, name in {**COVERS, **CARDS_BY_TITLE}.items():
         if name in used.values():
             sys.exit(f"照片重複：{name}")
         used[slug] = name
@@ -78,7 +83,7 @@ def main(check_only):
     for f in (ROOT / "journal").glob("2026-*.html"):
         if f.stem not in COVERS:
             others |= set(re.findall(IMG_DIR + r"([\w-]+)\.jpg", f.read_text(encoding="utf-8")))
-    clash = others & set(COVERS.values())
+    clash = others & (set(COVERS.values()) | set(CARDS_BY_TITLE.values()))
     if clash:
         sys.exit(f"這些照片已經是別篇的封面：{', '.join(sorted(clash))}")
 
@@ -98,19 +103,29 @@ def main(check_only):
             for slug, name in COVERS.items():
                 for m in re.finditer(r'<a href="journal/%s\.html" class="article-card' % re.escape(slug), html):
                     html, _ = add_after(html, m.start(), picture(prefix, name, lazy=True))
-                if page.name == "journal.html" and f'href="journal/{slug}.html" class="svc-cta"' in html:
+                if page.name == "journal.html" and f'href="journal/{slug}.html" class="svc-cta"' in html:  # 精選文章
                     feat = html.rfind('<article class="article-feature', 0, html.find(f'href="journal/{slug}.html" class="svc-cta"'))
                     html, _ = add_after(html, feat, picture(prefix, name, lazy=False))
+        if page.name == "journal.html":
+            for title, name in CARDS_BY_TITLE.items():
+                t = html.find(f">{title}</h3>")
+                if t < 0:
+                    missing.append(f"journal.html 找不到卡片「{title}」")
+                    continue
+                html, _ = add_after(html, html.rfind('<article class="article-card', 0, t), picture(prefix, name, lazy=True))
         if html != orig:
             changed.append(page.relative_to(ROOT).as_posix())
             if not check_only:
                 page.write_text(html, encoding="utf-8")
 
-    # 檢查：journal.html 上每篇都有照片
+    # 檢查：journal.html 上沒有任何一張卡片少了照片（包括不在對照表裡的）
     jl = (ROOT / "journal.html").read_text(encoding="utf-8")
-    for slug, name in COVERS.items():
-        if f"{IMG_DIR}{name}.jpg" not in jl and not check_only:
-            missing.append(f"journal.html 卡片 {slug}")
+    jl = re.sub(r"<!--.*?-->", "", jl, flags=re.S)  # 註解裡的示範卡片不算
+    if not check_only:
+        for m in PLACEHOLDER.finditer(jl):
+            if "<picture" not in jl[m.end():jl.find("</div>", m.end())]:
+                h = re.search(r">([^<]+)</h[23]>", jl[m.end():m.end() + 600])
+                missing.append("journal.html 卡片「%s」" % (h.group(1) if h else "?"))
     if check_only:
         print("要改的檔案：" + (", ".join(changed) if changed else "沒有（都已放好）"))
     else:
