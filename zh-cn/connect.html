@@ -67,8 +67,44 @@
     </div>
   </section>
 
-  <!-- Contact Cards -->
-  <section class="container">
+  <!-- Letter Form -->
+  <section class="section">
+    <div class="container">
+      <header style="text-align:center; margin-bottom: 2rem;">
+        <div class="eyebrow reveal">A letter · 一封信</div>
+        <h2 class="h-section reveal" style="margin-top:1rem;">想跟我们说什么都可以</h2>
+      </header>
+      <form class="letter-form reveal" novalidate>
+        <div class="row">
+          <label for="name">您的称呼</label>
+          <input type="text" id="name" name="name" placeholder="怎么称呼您？" required>
+        </div>
+        <div class="row">
+          <label for="email">电子邮件</label>
+          <input type="email" id="email" name="email" placeholder="我们会用这个信箱回复您" required>
+        </div>
+        <div class="row">
+          <label for="subject">想聊的事情</label>
+          <input type="text" id="subject" name="subject" placeholder="选物 / 服务 / 合作 / 其他都好">
+        </div>
+        <div class="row">
+          <label for="message">写信内容</label>
+          <textarea id="message" name="message" placeholder="想到什么就写什么，不用客套" required></textarea>
+        </div>
+        <div class="row hp" aria-hidden="true">
+          <label for="website">网站</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit">寄出这封信 →</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <p class="form-note">您填的内容只会用来回复这封信。详见<a href="privacy.html">隐私权政策</a>。</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact Cards：放在表单之后（简家旗 2026-12-02）。段落节奏交给 .section-tight，卡片与下方常见问题之间才有留白 -->
+  <section class="section-tight" style="padding-top: 0;">
+    <div class="container">
     <div class="contact-cards">
       <div class="contact-card reveal">
         <div class="icon-mark">信</div>
@@ -105,41 +141,7 @@
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- Letter Form -->
-  <section class="section">
-    <div class="container">
-      <header style="text-align:center; margin-bottom: 2rem;">
-        <div class="eyebrow reveal">A letter · 一封信</div>
-        <h2 class="h-section reveal" style="margin-top:1rem;">想跟我们说什么都可以</h2>
-      </header>
-      <form class="letter-form reveal" novalidate>
-        <div class="row">
-          <label for="name">您的称呼</label>
-          <input type="text" id="name" name="name" placeholder="怎么称呼您？" required>
-        </div>
-        <div class="row">
-          <label for="email">电子邮件</label>
-          <input type="email" id="email" name="email" placeholder="我们会用这个信箱回复您" required>
-        </div>
-        <div class="row">
-          <label for="subject">想聊的事情</label>
-          <input type="text" id="subject" name="subject" placeholder="选物 / 服务 / 合作 / 其他都好">
-        </div>
-        <div class="row">
-          <label for="message">写信内容</label>
-          <textarea id="message" name="message" placeholder="想到什么就写什么，不用客套" required></textarea>
-        </div>
-        <div class="row hp" aria-hidden="true">
-          <label for="website">网站</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-        </div>
-        <button type="submit">寄出这封信 →</button>
-        <p class="form-status" role="status" aria-live="polite"></p>
-        <p class="form-note">您填的内容只会用来回复这封信。详见<a href="privacy.html">隐私权政策</a>。</p>
-      </form>
-    </div>
+  </div>
   </section>
 
   <!-- FAQ Accordion -->
