@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>五色流转 · 大道至简</title>
+  <meta name="description" content="三十秒《道德经》与东方矿物彩动态序章。从玄靛破晓、千里江山，到一笔圆相与朱印落款。">
+    <link rel="alternate" hreflang="zh-Hant" href="https://alexchiachi.github.io/happy/film/index.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://alexchiachi.github.io/happy/zh-cn/film/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://alexchiachi.github.io/happy/film/index.html">
+  <link rel="canonical" href="https://alexchiachi.github.io/happy/zh-cn/film/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="大道至简 · Dao is simple">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://alexchiachi.github.io/happy/zh-cn/film/index.html">
+  <meta property="og:title" content="五色流转 · 大道至简">
+  <meta property="og:description" content="三十秒《道德经》与东方矿物彩动态序章。从玄靛破晓、千里江山，到一笔圆相与朱印落款。">
+  <meta property="og:image" content="https://alexchiachi.github.io/happy/film/assets/poster.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="《大道至简》三十秒五色流转动态序章：宣纸上以五色笔触一气呵成绘出的圆相与「致虚极 守静笃」">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="五色流转 · 大道至简">
+  <meta name="twitter:description" content="三十秒《道德经》与东方矿物彩动态序章。">
+  <meta name="twitter:image" content="https://alexchiachi.github.io/happy/film/assets/poster.jpg">
+  <meta name="theme-color" content="#FAF6EF">
+  <link rel="icon" href="../../images/favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 字体 CSS 有 500KB（中文要切成上百段），不让它挡住画面：先用系统明体显示，载完再换 -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+SC:wght@200;300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+SC:wght@200;300;400;500&display=swap"></noscript>
+  <link rel="stylesheet" href="../../styles.css?v=d11c59a4">
+  <style>
+    .film-hero {
+      padding: clamp(5.5rem, 8vw, 6.8rem) 0 clamp(1.75rem, 3.5vw, 2.5rem);
+      text-align: center;
+    }
+    .film-hero h1 {
+      font-family: var(--font-han);
+      font-weight: 200;
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      letter-spacing: 0.14em;
+      line-height: 1.3;
+      margin: 0.6rem 0 0.5rem;
+    }
+    .film-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .film-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--paper-deep);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .film-stage:fullscreen {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #0B1020;
+      border: 0;
+    }
+    .film-poster,
+    .film-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .film-poster img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .film-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+      background: rgba(250, 246, 239, 0.28);
+      text-align: center;
+    }
+    .film-overlay[hidden],
+    .film-bar[hidden],
+    .film-end-card[hidden],
+    .film-canvas[hidden],
+    .film-poster[hidden] {
+      display: none;
+    }
+    .film-start-btn {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--tea);
+      padding: 14px 34px;
+      font-family: var(--font-han);
+      font-size: 0.95rem;
+      letter-spacing: 0.25em;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+    .film-start-btn:active {
+      transform: scale(0.97);
+    }
+    .film-caption {
+      margin-top: 0.9rem;
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      letter-spacing: 0.12em;
+    }
+    .film-end-card {
+      position: absolute;
+      inset: auto 0 0 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      background: rgba(250, 246, 239, 0.92);
+      border-top: 1px solid var(--line);
+    }
+    .film-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.85rem 1rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 0;
+    }
+    .film-ctrl {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      padding: 6px 14px;
+      min-height: 40px;
+      font-family: var(--font-han);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+    .film-ctrl:active {
+      transform: scale(0.97);
+    }
+    .film-scrub {
+      flex: 1 1 200px;
+      min-width: 140px;
+      accent-color: var(--tea);
+      cursor: pointer;
+    }
+    .film-time {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      color: var(--mist);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .film-reduced-note {
+      display: none;
+      margin-bottom: 1.5rem;
+      padding: 0.9rem 1.2rem;
+      border-left: 2px solid var(--tea);
+      background: var(--paper-deep);
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+    .film-chapters {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      margin-top: var(--s-5);
+    }
+    .film-chapter {
+      background: var(--paper);
+      border: 0;
+      padding: 1.8rem 1.5rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      transition: background 180ms ease, transform 180ms ease;
+    }
+    .film-chapter:active {
+      transform: scale(0.985);
+    }
+    .film-ch-num {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      color: var(--tea);
+    }
+    .film-ch-title {
+      font-family: var(--font-han);
+      font-size: 1.15rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+    }
+    .film-ch-desc {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--ink-soft);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .film-start-btn:hover {
+        background: var(--tea);
+        color: var(--paper);
+      }
+      .film-ctrl:hover {
+        border-color: var(--tea);
+        color: var(--tea);
+      }
+      .film-chapter:hover {
+        background: var(--paper-deep);
+      }
+    }
+    @media (max-width: 760px) {
+      .film-chapters {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .film-reduced-note {
+        display: block;
+      }
+      .film-start-btn:active,
+      .film-ctrl:active,
+      .film-chapter:active {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<nav class="nav">
+  <a class="nav-brand" href="../index.html">大道至简<small>Dao is simple</small></a>
+  <button class="nav-toggle" aria-label="menu">≡</button>
+  <ul class="nav-menu">
+    <li class="nav-group">
+      <a href="../yunnan.html">选物</a>
+      <ul class="nav-sub">
+        <li><a href="../yunnan.html">云南选物</a></li>
+        <li><a href="../taiwan.html">台湾选物</a></li>
+      </ul>
+    </li>
+    <li><a href="../journal.html">幸福志</a></li>
+    <li><a href="../services.html">服务</a></li>
+    <li><a href="../about.html" class="active">关于</a></li>
+    <li><a href="../connect.html">连系</a></li>
+    <li class="lang-switch"><a href="../../film/index.html" hreflang="zh-Hant" lang="zh-Hant">繁体</a></li>
+    <li class="lang-switch"><a href="../../en/index.html" hreflang="en" lang="en">English</a></li>
+  </ul>
+</nav>
+
+<main id="main" tabindex="-1">
+  <section class="film-hero">
+    <div class="container narrow">
+      <div class="eyebrow">Film · 三十秒序章</div>
+      <h1>五色流转<i class="gap"> </i>大道至简</h1>
+      <p class="en">Thirty seconds of stillness in motion.</p>
+      <p class="lede" style="margin: 1rem auto 0;"><span class="s">从玄靛破晓、千里江山，<br>到一笔圆相与朱印落款。</span><span class="s">三十秒，先让眼睛与呼吸慢下来。</span></p>
+    </div>
+  </section>
+
+  <section class="section-tight" style="padding-top: 0;">
+    <div class="container">
+      <div class="film-wrap">
+        <p class="film-reduced-note" id="film-reduced-note">已侦测到系统偏好「减少动态效果」；你可以先阅读下方六幕经文，或按需要点击播放观赏。</p>
+
+        <div class="film-stage" id="film-stage">
+          <picture class="film-poster" id="film-poster">
+            <source type="image/webp" srcset="../../film/assets/poster.webp">
+            <img src="../../film/assets/poster.jpg" width="1280" height="720" decoding="async" fetchpriority="high" alt="宣纸上以五色笔触绘出的圆相与「致虚极 守静笃」">
+          </picture>
+          <canvas class="film-canvas" id="film-canvas" hidden></canvas>
+
+          <div class="film-overlay" id="film-start-overlay">
+            <button type="button" class="film-start-btn" id="film-start-btn">静观三十秒（含声景） →</button>
+            <p class="film-caption">点击即加载即时水墨画面与古琴铜钟声景</p>
+          </div>
+
+          <div class="film-end-card" id="film-end-card" hidden>
+            <button type="button" class="svc-cta quiet" id="film-replay-btn">再观一次</button>
+            <a href="../about.html" class="svc-cta">回到关于页 →</a>
+          </div>
+        </div>
+
+        <div class="film-bar" id="film-bar" hidden>
+          <button type="button" class="film-ctrl" id="film-play-btn" aria-pressed="false">播放</button>
+          <input type="range" class="film-scrub" id="film-scrub" min="0" max="30" step="0.05" value="0" aria-label="视频时间轴">
+          <span class="film-time" id="film-time">00:00.0 / 00:30</span>
+          <button type="button" class="film-ctrl" id="film-mute-btn" aria-pressed="false">声音：开</button>
+          <button type="button" class="film-ctrl" id="film-fs-btn">全屏幕</button>
+        </div>
+
+        <audio id="film-audio" src="../../film/assets/soundtrack.m4a" preload="none"></audio>
+
+        <div class="film-chapters" aria-label="六幕章节跳转">
+          <button type="button" class="film-chapter" data-seek="0">
+            <span class="film-ch-num">01 · 00:00</span>
+            <span class="film-ch-title">玄金破晓 · 道可道</span>
+            <span class="film-ch-desc">一滴墨落入玄靛，五重金波荡开，玄之又玄，众妙之门。</span>
+          </button>
+          <button type="button" class="film-chapter" data-seek="4.8">
+            <span class="film-ch-num">02 · 00:04</span>
+            <span class="film-ch-title">一生万物 · 青绿太极</span>
+            <span class="film-ch-desc">道生一，一生二，二生三，三生万物，化为群星流转。</span>
+          </button>
+          <button type="button" class="film-chapter" data-seek="9.8">
+            <span class="film-ch-num">03 · 00:09</span>
+            <span class="film-ch-title">千里江山 · 上善若水</span>
+            <span class="film-ch-desc">赭金、石青、孔雀绿与水波并流，水善利万物而不争。</span>
+          </button>
+          <button type="button" class="film-chapter" data-seek="15.0">
+            <span class="film-ch-num">04 · 00:15</span>
+            <span class="film-ch-title">丹青破执 · 为道日损</span>
+            <span class="film-ch-desc">从「为学日益」的纷杂线框一笔斩断，回到「损之又损」。</span>
+          </button>
+          <button type="button" class="film-chapter" data-seek="20.2">
+            <span class="film-ch-num">05 · 00:20</span>
+            <span class="film-ch-title">泼彩圆相 · 致虚守静</span>
+            <span class="film-ch-desc">五色流转一气成圆，飞白尽处，致虚极，守静笃。</span>
+          </button>
+          <button type="button" class="film-chapter" data-seek="24.6">
+            <span class="film-ch-num">06 · 00:24</span>
+            <span class="film-ch-title">大道至简 · 朱印落款</span>
+            <span class="film-ch-desc">做幸福的事，让幸福变成有价值的事；功成而弗居。</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="next-step reveal">
+      <div class="eyebrow">Next · 下一步</div>
+      <p>如果这三十秒让你心里安静了一下，可以走进故事与土地里看看。</p>
+      <div class="next-step-actions">
+        <a href="../about.html" class="svc-cta">回到关于页 →</a>
+        <a href="../index.html" class="svc-cta quiet">回到首页 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="seal">
+    <div class="seal-mark reveal">
+      <span>大道</span>
+      <span>至简</span>
+    </div>
+    <p class="seal-tag reveal">Dao is simple · 简家旗</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand-name">大道至简</div>
+        <div class="footer-brand-en">Dao is simple</div>
+        <p class="footer-brand-desc">做幸福的事，让幸福变成有价值的事。<br>云南与台湾的好物与生活提案，由简家旗主理。<br>幸福对话智能体研发中。</p>
+      </div>
+      <div><h2>选物</h2><ul><li><a href="../yunnan.html">云南选物</a></li><li><a href="../taiwan.html">台湾选物</a></li></ul></div>
+      <div><h2>内容</h2><ul><li><a href="../journal.html">幸福志</a></li><li><a href="../happytable/index.html">幸福餐桌</a></li><li><a href="../about.html">关于</a></li><li><a href="../cases.html">案例与认证</a></li></ul></div>
+      <div><h2>连系</h2><ul><li><a href="../services.html">服务体验</a></li><li><a href="../executive.html">高端顾问</a></li><li><a href="../connect.html">写信给我们</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 大道至简 · Dao is simple　·　<a href="../privacy.html">隐私权政策</a></p>
+      <p>Designed in stillness · 设计于静处</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../../scripts.js?v=e0336e49"></script>
+<script type="module" src="../../film/assets/player.js"></script>
+<!-- Cloudflare Web Analytics：不用 cookie、不追踪个人，只统计浏览量（见 privacy.html）--><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bbab4131ad864cc59ac6bdd0c4707adb"}'></script>
+</body>
+</html>

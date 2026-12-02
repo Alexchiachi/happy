@@ -38,7 +38,7 @@ mkdir -p "$OUT"
 cp .nojekyll index.html about.html journal.html yunnan.html taiwan.html \
    services.html windy-place.html executive.html cases.html connect.html privacy.html 404.html \
    robots.txt sitemap.xml styles.css scripts.js "$OUT/"
-cp -r images journal zh-cn shop anning cloudshop "$OUT/"
+cp -r images journal zh-cn shop anning cloudshop film "$OUT/"
 
 # Paddle 審核登記的兩頁英文法律文字（MOTHER-UPGRADE 5.6）：網址要直接回 200，不能是轉址
 cp -r privacy-policy terms-of-service "$OUT/"
