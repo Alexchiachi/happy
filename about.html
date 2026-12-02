@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+TC:wght@200;300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+TC:wght@200;300;400;500&display=swap"></noscript>
   <link rel="stylesheet" href="styles.css?v=d11c59a4">
+  <link rel="stylesheet" href="film/assets/player.css">
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要內容</a>
@@ -185,14 +186,49 @@
     </div>
   </section>
 
-  <!-- 三十秒動態序章輕量入口（對應 2008 年《道德經》初心） -->
-  <section class="section-tight" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
-    <div class="container narrow" style="text-align: center;">
-      <div class="eyebrow reveal">Film · 三十秒序章</div>
-      <h2 class="h-section reveal" style="margin-top: 1rem;">把道德經看進眼裡</h2>
-      <p class="lede reveal" style="margin: 1.5rem auto 2rem;"><span class="s">從玄靛破曉、千里江山，<br>到一筆圓相與朱印落款。</span><span class="s">三十秒，先讓眼睛與呼吸慢下來。</span></p>
-      <div class="reveal">
-        <a href="film/index.html" class="svc-cta">靜觀三十秒 →</a>
+  <!-- 三十秒動態序章同頁播放器（點擊才載入引擎與聲景，對應 2008 年《道德經》初心） -->
+  <section class="section-tight" id="film-prologue" style="border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+    <div class="container">
+      <div class="container narrow" style="text-align: center; padding: 0; margin-bottom: var(--s-4);">
+        <div class="eyebrow reveal">Film · 三十秒序章</div>
+        <h2 class="h-section reveal" style="margin-top: 1rem;">把道德經看進眼裡</h2>
+        <p class="lede reveal" style="margin: 1.5rem auto 0;"><span class="s">從玄靛破曉、千里江山，<br>到一筆圓相與朱印落款。</span><span class="s">三十秒，先讓眼睛與呼吸慢下來。</span></p>
+      </div>
+
+      <div class="film-wrap reveal">
+        <p class="film-reduced-note" id="film-reduced-note">已偵測到系統偏好「減少動態效果」；你可以先繼續閱讀下方生命線，或按需要點擊播放觀賞。</p>
+
+        <div class="film-stage" id="film-stage">
+          <picture class="film-poster" id="film-poster">
+            <source type="image/webp" srcset="film/assets/poster.webp">
+            <img src="film/assets/poster.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="宣紙上以五色筆觸繪出的圓相與「致虛極 守靜篤」">
+          </picture>
+          <canvas class="film-canvas" id="film-canvas" hidden></canvas>
+
+          <div class="film-overlay" id="film-start-overlay">
+            <button type="button" class="film-start-btn" id="film-start-btn">靜觀三十秒（含聲景） →</button>
+            <p class="film-caption">點擊即載入即時水墨畫面與古琴銅鐘聲景</p>
+          </div>
+
+          <div class="film-end-card" id="film-end-card" hidden>
+            <button type="button" class="svc-cta quiet" id="film-replay-btn">再觀一次</button>
+            <a href="film/index.html" class="svc-cta">獨立全頁開啟 →</a>
+          </div>
+        </div>
+
+        <div class="film-bar" id="film-bar" hidden>
+          <button type="button" class="film-ctrl" id="film-play-btn" aria-pressed="false">播放</button>
+          <input type="range" class="film-scrub" id="film-scrub" min="0" max="30" step="0.05" value="0" aria-label="影片時間軸">
+          <span class="film-time" id="film-time">00:00.0 / 00:30</span>
+          <button type="button" class="film-ctrl" id="film-mute-btn" aria-pressed="false">聲音：開</button>
+          <button type="button" class="film-ctrl" id="film-fs-btn">全螢幕</button>
+        </div>
+
+        <audio id="film-audio" src="film/assets/soundtrack.m4a" preload="none"></audio>
+
+        <p style="margin-top: 1.25rem; text-align: center; font-size: 0.88rem; color: var(--mist);">
+          <a href="film/index.html" style="border-bottom: 1px solid var(--line);">獨立全頁觀賞與章節索引 →</a>
+        </p>
       </div>
     </div>
   </section>
@@ -256,6 +292,7 @@
 </footer>
 
 <script src="scripts.js?v=e0336e49"></script>
+<script type="module" src="film/assets/player.js"></script>
 <!-- Cloudflare Web Analytics：不用 cookie、不追蹤個人，只統計瀏覽量（見 privacy.html）--><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "bbab4131ad864cc59ac6bdd0c4707adb"}'></script>
 </body>
 </html>

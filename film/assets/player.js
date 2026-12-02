@@ -1,10 +1,4 @@
-// player.js — Lazy-Boot Interactive 30s Chromatic Player for happy/film/
-import { createChromaticBackground, createPaperGrainTile } from './shaders_v2.js';
-import { precomputeEnsoPath, precomputeSlashPath } from './brush_v2.js';
-import { createChromaticSealCanvas } from './seal_v2.js';
-import { getChromaticEnvAt, renderChromaticActs } from './scenes_v2.js';
-import { clamp } from './easing.js';
-
+// player.js — True Lazy-Import 30s Chromatic Player for happy/about.html & happy/film/
 const V_WIDTH = 1920;
 const V_HEIGHT = 1080;
 const DURATION = 30.0;
@@ -34,7 +28,10 @@ let ctx = null;
 let inkBg = null;
 let paperPattern = null;
 let assets = null;
+let scenesMod = null;
+let easingMod = null;
 let booted = false;
+let bootPromise = null;
 let playing = false;
 let muted = false;
 let currentTime = 0;
@@ -54,36 +51,54 @@ function chooseResolution() {
   const isCompact = window.innerWidth < 768 && (window.devicePixelRatio || 1) < 1.5;
   renderW = isCompact ? 1280 : 1920;
   renderH = isCompact ? 720 : 1080;
-  canvas.width = renderW;
-  canvas.height = renderH;
+  if (canvas) {
+    canvas.width = renderW;
+    canvas.height = renderH;
+  }
 }
 
-function bootEngine() {
+async function bootEngine() {
   if (booted) return;
-  booted = true;
-  chooseResolution();
-  ctx = canvas.getContext('2d', { alpha: false });
-  const bgW = renderW >= 1920 ? 960 : 640;
-  const bgH = renderW >= 1920 ? 540 : 360;
-  inkBg = createChromaticBackground(bgW, bgH);
-  const grain = createPaperGrainTile(512);
-  paperPattern = ctx.createPattern(grain, 'repeat');
-  assets = {
-    ensoPath: precomputeEnsoPath(960, 520, 305, 260),
-    slashPath: precomputeSlashPath(90),
-    sealCanvas: createChromaticSealCanvas(240),
-  };
+  if (bootPromise) return bootPromise;
 
-  if (poster) poster.hidden = true;
-  if (startOverlay) startOverlay.hidden = true;
-  if (bar) bar.hidden = false;
-  canvas.hidden = false;
+  bootPromise = (async () => {
+    const [shadersMod, brushMod, sealMod, scMod, eaMod] = await Promise.all([
+      import('./shaders_v2.js'),
+      import('./brush_v2.js'),
+      import('./seal_v2.js'),
+      import('./scenes_v2.js'),
+      import('./easing.js'),
+    ]);
+
+    scenesMod = scMod;
+    easingMod = eaMod;
+    chooseResolution();
+    ctx = canvas.getContext('2d', { alpha: false });
+    const bgW = renderW >= 1920 ? 960 : 640;
+    const bgH = renderW >= 1920 ? 540 : 360;
+    inkBg = shadersMod.createChromaticBackground(bgW, bgH);
+    const grain = shadersMod.createPaperGrainTile(512);
+    paperPattern = ctx.createPattern(grain, 'repeat');
+    assets = {
+      ensoPath: brushMod.precomputeEnsoPath(960, 520, 305, 260),
+      slashPath: brushMod.precomputeSlashPath(90),
+      sealCanvas: sealMod.createChromaticSealCanvas(240),
+    };
+
+    booted = true;
+    if (poster) poster.hidden = true;
+    if (startOverlay) startOverlay.hidden = true;
+    if (bar) bar.hidden = false;
+    if (canvas) canvas.hidden = false;
+  })();
+
+  return bootPromise;
 }
 
 function renderFrameAt(t) {
-  if (!booted || !ctx) return;
-  const time = clamp(t, 0, DURATION);
-  const env = getChromaticEnvAt(time);
+  if (!booted || !ctx || !scenesMod || !easingMod) return;
+  const time = easingMod.clamp(t, 0, DURATION);
+  const env = scenesMod.getChromaticEnvAt(time);
   const bgCanvas = inkBg.render(env);
 
   const sx = renderW / V_WIDTH;
@@ -96,7 +111,7 @@ function renderFrameAt(t) {
   ctx.drawImage(bgCanvas, 0, 0, V_WIDTH, V_HEIGHT);
 
   ctx.translate(env.shakeX, env.shakeY);
-  renderChromaticActs(ctx, time, assets);
+  scenesMod.renderChromaticActs(ctx, time, assets);
   ctx.restore();
 
   if (paperPattern) {
@@ -159,10 +174,10 @@ function tick(now) {
 }
 
 async function startPlay(fromTime = null) {
-  bootEngine();
+  await bootEngine();
   await document.fonts.ready.catch(() => {});
   if (endCard) endCard.hidden = true;
-  if (fromTime !== null) currentTime = clamp(fromTime, 0, DURATION - 0.1);
+  if (fromTime !== null) currentTime = easingMod.clamp(fromTime, 0, DURATION - 0.1);
   else if (currentTime >= DURATION - 0.2 || currentTime === END_HOLD_T) currentTime = 0;
 
   playing = true;
@@ -191,10 +206,10 @@ function pausePlay() {
   updateUI();
 }
 
-function seekTo(sec) {
-  bootEngine();
+async function seekTo(sec) {
+  await bootEngine();
   if (endCard) endCard.hidden = true;
-  currentTime = clamp(sec, 0, DURATION);
+  currentTime = easingMod.clamp(sec, 0, DURATION);
   if (audio) {
     try { audio.currentTime = currentTime; } catch {}
   }

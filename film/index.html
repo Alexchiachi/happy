@@ -33,6 +33,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+TC:wght@200;300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Noto+Serif+TC:wght@200;300;400;500&display=swap"></noscript>
   <link rel="stylesheet" href="../styles.css?v=d11c59a4">
+  <link rel="stylesheet" href="../film/assets/player.css">
   <style>
     .film-hero {
       padding: clamp(5.5rem, 8vw, 6.8rem) 0 clamp(1.75rem, 3.5vw, 2.5rem);
@@ -45,206 +46,6 @@
       letter-spacing: 0.14em;
       line-height: 1.3;
       margin: 0.6rem 0 0.5rem;
-    }
-    .film-wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-    .film-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: var(--paper-deep);
-      border: 1px solid var(--line);
-      overflow: hidden;
-    }
-    .film-stage:fullscreen {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background: #0B1020;
-      border: 0;
-    }
-    .film-poster,
-    .film-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-    .film-poster img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .film-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      padding: clamp(1.25rem, 4vw, 2.5rem);
-      background: rgba(250, 246, 239, 0.28);
-      text-align: center;
-    }
-    .film-overlay[hidden],
-    .film-bar[hidden],
-    .film-end-card[hidden],
-    .film-canvas[hidden],
-    .film-poster[hidden] {
-      display: none;
-    }
-    .film-start-btn {
-      background: var(--paper);
-      color: var(--ink);
-      border: 1px solid var(--tea);
-      padding: 14px 34px;
-      font-family: var(--font-han);
-      font-size: 0.95rem;
-      letter-spacing: 0.25em;
-      cursor: pointer;
-      min-height: 44px;
-      transition: background 180ms ease, color 180ms ease, transform 180ms ease;
-    }
-    .film-start-btn:active {
-      transform: scale(0.97);
-    }
-    .film-caption {
-      margin-top: 0.9rem;
-      font-size: 0.85rem;
-      color: var(--ink-soft);
-      letter-spacing: 0.12em;
-    }
-    .film-end-card {
-      position: absolute;
-      inset: auto 0 0 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem;
-      background: rgba(250, 246, 239, 0.92);
-      border-top: 1px solid var(--line);
-    }
-    .film-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.9rem;
-      padding: 0.85rem 1rem;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-top: 0;
-    }
-    .film-ctrl {
-      background: transparent;
-      color: var(--ink);
-      border: 1px solid var(--line);
-      padding: 6px 14px;
-      min-height: 40px;
-      font-family: var(--font-han);
-      font-size: 0.85rem;
-      letter-spacing: 0.12em;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
-    }
-    .film-ctrl:active {
-      transform: scale(0.97);
-    }
-    .film-scrub {
-      flex: 1 1 200px;
-      min-width: 140px;
-      accent-color: var(--tea);
-      cursor: pointer;
-    }
-    .film-time {
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      color: var(--mist);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .film-reduced-note {
-      display: none;
-      margin-bottom: 1.5rem;
-      padding: 0.9rem 1.2rem;
-      border-left: 2px solid var(--tea);
-      background: var(--paper-deep);
-      color: var(--ink-soft);
-      font-size: 0.92rem;
-    }
-    .film-chapters {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: var(--line);
-      border: 1px solid var(--line);
-      margin-top: var(--s-5);
-    }
-    .film-chapter {
-      background: var(--paper);
-      border: 0;
-      padding: 1.8rem 1.5rem;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      transition: background 180ms ease, transform 180ms ease;
-    }
-    .film-chapter:active {
-      transform: scale(0.985);
-    }
-    .film-ch-num {
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      letter-spacing: 0.2em;
-      color: var(--tea);
-    }
-    .film-ch-title {
-      font-family: var(--font-han);
-      font-size: 1.15rem;
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      color: var(--ink);
-    }
-    .film-ch-desc {
-      font-size: 0.92rem;
-      line-height: 1.75;
-      color: var(--ink-soft);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .film-start-btn:hover {
-        background: var(--tea);
-        color: var(--paper);
-      }
-      .film-ctrl:hover {
-        border-color: var(--tea);
-        color: var(--tea);
-      }
-      .film-chapter:hover {
-        background: var(--paper-deep);
-      }
-    }
-    @media (max-width: 760px) {
-      .film-chapters {
-        grid-template-columns: 1fr;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .film-reduced-note {
-        display: block;
-      }
-      .film-start-btn:active,
-      .film-ctrl:active,
-      .film-chapter:active {
-        transform: none;
-      }
     }
   </style>
 </head>
@@ -264,7 +65,7 @@
     </li>
     <li><a href="../journal.html">幸福誌</a></li>
     <li><a href="../services.html">服務</a></li>
-    <li><a href="../about.html" class="active">關於</a></li>
+    <li><a href="../about.html">關於</a></li>
     <li><a href="../connect.html">連繫</a></li>
     <li class="lang-switch"><a href="../zh-cn/film/index.html" hreflang="zh-Hans" lang="zh-Hans">简体</a></li>
     <li class="lang-switch"><a href="../en/index.html" hreflang="en" lang="en">English</a></li>
@@ -274,6 +75,9 @@
 <main id="main" tabindex="-1">
   <section class="film-hero">
     <div class="container narrow">
+      <p style="margin-bottom: 1rem; font-size: 0.88rem; color: var(--mist);">
+        <a href="../about.html" style="border-bottom: 1px solid var(--line);">← 回到關於頁（主理人與品牌故事）</a>
+      </p>
       <div class="eyebrow">Film · 三十秒序章</div>
       <h1>五色流轉<i class="gap"> </i>大道至簡</h1>
       <p class="en">Thirty seconds of stillness in motion.</p>
