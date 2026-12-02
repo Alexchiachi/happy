@@ -17,6 +17,9 @@
 /blog/                /journal               301
 /blog                 /journal               301
 
+# SROI 報告：舊 WordPress 的 PDF 網址（2026-12-02 已 404）轉到站內同一份報告（130 頁，executive-table/downloads/）
+/wp-content/uploads/2026/08/SROI-of-DITFP-2017.6.19-final_0718.pdf   /executive-table/downloads/sroi-report-2013-2016.pdf   301
+
 # ── 舊 WordPress 文章（archive/wordpress/posts/，96 篇）────────────────
 # 2026-11-30 簡家旗決定：提早切換，文章網址先一律暫時轉到幸福誌（302，暫時轉址）。
 # 某篇做成幸福誌頁面、放在原路徑之後，就把那篇的兩行刪掉。

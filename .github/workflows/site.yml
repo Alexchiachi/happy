@@ -17,6 +17,10 @@ on:
   push:
     branches: ['**']
   workflow_dispatch:
+  # 每年 1 月 1 日 00:10（台灣時間）重新部署 main：首頁的年數由 tools/build_site.sh 在組站時算出
+  schedule:
+    - cron: '10 16 31 12 *'
+
 
 concurrency:
   group: site-deploy-${{ github.ref }}

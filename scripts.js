@@ -189,6 +189,62 @@
     });
   }
 
+  // --- 首頁證據區塊：數字從 0 跳到最終值（[data-countup]） ---
+  // HTML 裡寫的就是最終值（年數由 tools/build_site.sh 組站時填好），這裡只在「確定要播」時才歸零：
+  // 沒有 JS、瀏覽器不支援、或開了「減少動態」，就什麼都不做，看到的是完整版。
+  // 只播一次；最後一幀換回原文，所以「+」「年」與小數位不會出錯。
+  const countup = document.querySelector('[data-countup]');
+  if (countup && 'IntersectionObserver' in window &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const nums = [...countup.querySelectorAll('.proof-num[data-count]')];
+    // 每個數字真正會跳的那一段文字：有 data-since 的用那個 span，否則用第一段文字（「200」，不含 <small>+</small>）
+    const holders = nums.map((el) => el.querySelector('[data-since]') ||
+      [...el.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim()));
+    const finals = holders.map((h) => h && h.textContent);
+    const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+    if (holders.every(Boolean)) {
+      countup.classList.add('countup-armed');
+      nums.forEach((el, i) => {
+        // 跳動中讓螢幕閱讀器只讀到最終值
+        const said = document.createElement('span');
+        said.textContent = el.textContent;
+        said.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;';
+        el.after(said);
+        el.setAttribute('aria-hidden', 'true');
+        holders[i].textContent = '0';
+      });
+
+      const run = (el, i) => {
+        const target = parseFloat(finals[i]);
+        const decimals = Number(el.dataset.decimals || 0);
+        const delay = i * 150, duration = 1200;
+        let start = null;
+        const tick = (now) => {
+          if (start === null) start = now;
+          const t = Math.min(Math.max((now - start - delay) / duration, 0), 1);
+          holders[i].textContent = (target * easeOut(t)).toFixed(decimals);
+          if (t < 1) requestAnimationFrame(tick);
+          else {
+            holders[i].textContent = finals[i];
+            el.classList.add('counted');
+            el.removeAttribute('aria-hidden');
+            el.nextElementSibling.remove();
+          }
+        };
+        requestAnimationFrame(tick);
+      };
+
+      const cio = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        cio.disconnect();
+        countup.classList.add('countup-played');
+        nums.forEach(run);
+      }, { threshold: 0.4 });
+      cio.observe(countup.querySelector('.proof-grid'));
+    }
+  }
+
   // --- Reveal on scroll (IntersectionObserver) ---
   const reveals = document.querySelectorAll('.reveal');
   if (reveals.length && 'IntersectionObserver' in window) {

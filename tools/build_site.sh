@@ -54,6 +54,19 @@ cp happytable/*.html "$OUT/happytable/"
 cp -r inner-flow executive-table eternitychildbooking "$OUT/"
 cp inner-flow.html "$OUT/"
 
+# 年數（首頁證據區塊的「14 年」）：<span data-since="2012">…</span> 填成「今年 − 2012」，以台灣時間的年份為準。
+# 原始檔裡寫的是 2026 年的值；組站時才換，所以 site.yml 每年 1 月 1 日會自動重新部署一次。
+python3 - "$OUT" <<'PY'
+import datetime, pathlib, re, sys
+year = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).year
+pat = re.compile(r'(<span data-since="(\d{4})">)\d+(</span>)')
+for f in pathlib.Path(sys.argv[1]).rglob("*.html"):
+    s = f.read_text(encoding="utf-8")
+    if "data-since=" not in s:
+        continue
+    f.write_text(pat.sub(lambda m: m.group(1) + str(year - int(m.group(2))) + m.group(3), s), encoding="utf-8")
+PY
+
 # ──────────────────── Cloudflare 專屬處理 ────────────────────
 
 if [ "$MODE" = cloudflare ]; then
