@@ -81,6 +81,10 @@
      舊的七張 `cover-*.jpg` 暫時保留，因為品牌站 `yunnan.html` 還在用。
      品牌站 `yunnan.html` 開場的輪播**借用同一組照片**（寫死在 HTML 裡，第二張起網址放在 `data-src`／`data-srcset`），換封面照時兩邊一起換。
      輪播下方的聲明文字在 `products.json` 的 `coverNote`（「照片取自網路，若有侵權請告知…」）；換成自己的照片後把這行刪掉。
+     2026-12-03 換冬季檔（`冬藏・歲末好禮`，收單到 2027-01-11）時，選購頁封面改用維基共享資源上有創用 CC 授權的六張雲南照片
+     （梅里雪山、洱海、滇池紅嘴鷗、哈尼梯田、玉龍雪山藍月谷、松贊林寺，檔名 `cover-meili-dusk` 等）。每張在 `cover` 裡帶 `credit`
+     （`by` 作者、`license`、`licenseUrl`、`source` 原圖頁），`shop.js` 會在 `coverNote` 後面列出姓名標示，有 `credit` 時不再附 LINE 回報連結。
+     CC BY-SA 的照片裁切後仍是同授權；**換照片時 credit 要跟著換**。品牌站 `yunnan.html` 仍用銀杏秋景，沒有一起換。
 3. 處理照片：裁成 **4:5**、800×1000、JPG 品質約 80、每張 250KB 以內，存進 `shop/images/`，
    檔名全小寫英文加連字號（例：`rose-tea.jpg`）。原檔不進倉庫。
    接著在專案根目錄跑 `python3 tools/make_web_images.py`，產生網頁實際載入的 `.webp`（商品）與 `.avif`（封面），

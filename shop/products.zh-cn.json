@@ -1,8 +1,8 @@
 {
   "_说明": "云南好物的商品与档期设置。网页（shop.js）和 Worker（executive-table/worker/orders.js）共用这一份：金额由 Worker 依这里重算。商品 id 与规格 key 上线后不要改，旧订单会对不上；要下架改 active:false。",
   "season": {
-    "name": "秋收・光辉十月",
-    "deadline": "2026-11-11T23:59:59+08:00",
+    "name": "冬藏・岁末好礼",
+    "deadline": "2027-01-11T23:59:59+08:00",
     "ship": "依下单顺序陆续出货",
     "note": "限期收单至 {deadline}，依下单顺序陆续出货。"
   },
@@ -25,31 +25,67 @@
   },
   "cover": [
     {
-      "img": "images/cover-ginkgo-village.jpg",
-      "alt": "山谷里的老村落，一棵巨大的金黄银杏树覆在层层黑瓦屋顶之间"
+      "img": "images/cover-meili-dusk.jpg",
+      "alt": "黄昏的梅里雪山，主峰卡瓦格博覆满冰雪，上方是被夕照染色的云层",
+      "credit": {
+        "by": "Kevin Poh",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Meili_Snow_Mountain_at_Dusk.jpg"
+      }
     },
     {
-      "img": "images/cover-ginkgo-lane.jpg",
-      "alt": "金黄银杏树下的石墙小巷，地上铺满落叶，尽头是一间木造老屋"
+      "img": "images/cover-erhai-snow.jpg",
+      "alt": "冬天的洱海，苍山顶上积着薄雪，一群海鸥贴着灰蓝的湖面飞",
+      "credit": {
+        "by": "钉钉",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Erhai_Lake_%26_Cangshan.jpg"
+      }
     },
     {
-      "img": "images/cover-ginkgo-pavilion.jpg",
-      "alt": "蓝天下的金黄银杏枝叶间，露出一座红柱彩绘的重檐古亭"
+      "img": "images/cover-dianchi-gulls.jpg",
+      "alt": "昆明滇池边，冬天飞来的红嘴鸥在蓝天与湖面之间盘旋",
+      "credit": {
+        "by": "Zhangmoon618",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Black-headed_Gulls_in_Lake_Dian,_Kunming,_China.jpg"
+      }
     },
     {
-      "img": "images/cover-ginkgo-path.jpg",
-      "alt": "两排银杏树夹着一条石板小径，通往土黄墙与白墙的老屋，落叶在空中飘"
+      "img": "images/cover-hani-terraces.jpg",
+      "alt": "元阳多依树的哈尼梯田，日出前粉红的天空映在层层注水的田面上",
+      "credit": {
+        "by": "N509FZ",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sunrise_at_Duoyishu_Hani_Terraces_(20210320072517).jpg"
+      }
     },
     {
-      "img": "images/cover-autumn-temple.jpg",
-      "alt": "山坡上一片金顶的藏式寺院，倒映在秋天的湖面上，湖边是一排金黄的树"
+      "img": "images/cover-jade-dragon.jpg",
+      "alt": "丽江玉龙雪山脚下的蓝月谷，碧绿的湖水倒映着雪峰与蓝天",
+      "credit": {
+        "by": "CEphoto, Uwe Aranas",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Lijiang_Yunnan_China-View-of-Jade-Dragon-Mountain-01.jpg"
+      }
     },
     {
-      "img": "images/cover-ginkgo-road.jpg",
-      "alt": "蓝天下的银杏林道，地面落满金黄叶子，路旁有几间小屋"
+      "img": "images/cover-songzanlin.jpg",
+      "alt": "香格里拉噶丹松赞林寺，金顶白墙的寺院依着山坡层层而上",
+      "credit": {
+        "by": "Chensiyuan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:1_songzanlin_2018a.jpg"
+      }
     }
   ],
-  "coverNote": "照片取自网络，若有侵权请告知，我们会立即下架。",
+  "coverNote": "照片取自维基共享资源（Wikimedia Commons），依各自的创用 CC 授权使用，已裁切为直式：",
   "products": [
     {
       "active": true,
