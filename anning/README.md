@@ -39,7 +39,7 @@
   換照片後跑 `python3 tools/make_web_images.py`（`cover-*` 出 `.avif`、其他出 `.webp`），
   封面第一張同時寫在 `index.html` 與 `stay.json`，兩邊要一致。
 - 兩組輪播（`anning.js` 的 `initCover` 共用）：開場 `data-cover="home"` 是房子實景（`stay.json` 的 `cover`）；
-  「安寧」區塊 `data-cover="trip"` 是雲南風景（`tripPhotos`，借用 `shop/images/cover-*`，網路照片，`tripNote` 有侵權聲明）。
+  「安寧」區塊 `data-cover="trip"` 是雲南風景（`tripPhotos`，跟選購頁封面同一組 `shop/images/cover-*`，維基共享資源的創用 CC 照片，每張帶 `credit`，`anning.js` 會在 `tripNote` 後列出作者與授權）。
   客人來旅居也會出門玩，所以風景照放在介紹景點的段落，不放開場。
 
 ## 預約流程

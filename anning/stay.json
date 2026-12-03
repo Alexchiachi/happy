@@ -117,33 +117,65 @@
   ],
   "tripPhotos": [
     {
-      "img": "../shop/images/cover-jacaranda.jpg",
-      "alt": "盛開的紫色藍花楹圍繞著一座重簷古建築，庭院中央有一位撐傘的行人"
+      "img": "../shop/images/cover-meili-dusk.jpg",
+      "alt": "黃昏的梅里雪山，主峰卡瓦格博覆滿冰雪，上方是被夕照染色的雲層",
+      "credit": {
+        "by": "Kevin Poh",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Meili_Snow_Mountain_at_Dusk.jpg"
+      }
     },
     {
-      "img": "../shop/images/cover-terraces.jpg",
-      "alt": "陽光穿過雲層灑在層層梯田上，水面映著天光，遠方是連綿山巒"
+      "img": "../shop/images/cover-erhai-snow.jpg",
+      "alt": "冬天的洱海，蒼山頂上積著薄雪，一群海鷗貼著灰藍的湖面飛",
+      "credit": {
+        "by": "钉钉",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Erhai_Lake_%26_Cangshan.jpg"
+      }
     },
     {
-      "img": "../shop/images/cover-lake.jpg",
-      "alt": "雪山下的高原湖泊，湖邊草地上一位戴黑帽、披黑色披肩的旅人提著竹籃走向湖岸"
+      "img": "../shop/images/cover-dianchi-gulls.jpg",
+      "alt": "昆明滇池邊，冬天飛來的紅嘴鷗在藍天與湖面之間盤旋",
+      "credit": {
+        "by": "Zhangmoon618",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Black-headed_Gulls_in_Lake_Dian,_Kunming,_China.jpg"
+      }
     },
     {
-      "img": "../shop/images/cover-alpine-lake.jpg",
-      "alt": "雲霧繚繞的高山下一座碧藍湖泊，湖水化成小瀑布流下，岸邊開著黃色與紫色的野花"
+      "img": "../shop/images/cover-hani-terraces.jpg",
+      "alt": "元陽多依樹的哈尼梯田，日出前粉紅的天空映在層層注水的田面上",
+      "credit": {
+        "by": "N509FZ",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Sunrise_at_Duoyishu_Hani_Terraces_(20210320072517).jpg"
+      }
     },
     {
-      "img": "../shop/images/cover-lake-spring.jpg",
-      "alt": "雪山下的湛藍湖泊，湖心小島開滿粉紅花樹，岸邊是白牆村落與金黃油菜花田，一艘船劃過湖面"
+      "img": "../shop/images/cover-jade-dragon.jpg",
+      "alt": "麗江玉龍雪山腳下的藍月谷，碧綠的湖水倒映著雪峰與藍天",
+      "credit": {
+        "by": "CEphoto, Uwe Aranas",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Lijiang_Yunnan_China-View-of-Jade-Dragon-Mountain-01.jpg"
+      }
     },
     {
-      "img": "../shop/images/cover-erhai.jpg",
-      "alt": "藍天白雲下的寬闊湖面，水上開滿點點白色小花，遠處是青色山巒"
-    },
-    {
-      "img": "../shop/images/cover-mountain.jpg",
-      "alt": "夕陽把高原草坡染成金橘色，遠方是雪山稜線，一匹馱著貨物的騾子和一位趕路人走下山坡"
+      "img": "../shop/images/cover-songzanlin.jpg",
+      "alt": "香格里拉噶丹松贊林寺，金頂白牆的寺院依著山坡層層而上",
+      "credit": {
+        "by": "Chensiyuan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:1_songzanlin_2018a.jpg"
+      }
     }
   ],
-  "tripNote": "雲南各地風景照，取自網路；若有侵權請告知，我們會立即下架。"
+  "tripNote": "雲南各地風景照，照片取自維基共享資源（Wikimedia Commons），依各自的創用 CC 授權使用，已裁切為直式："
 }

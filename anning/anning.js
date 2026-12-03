@@ -153,7 +153,13 @@
     var note = box.querySelector('[data-cover-note]');
     if (note && noteText) {
       var c = DATA.contact || {};
-      note.innerHTML = esc(noteText) + (c.line ? ' <a href="' + c.lineUrl + '" target="_blank" rel="noopener">LINE ' + esc(c.line) + '</a>' : '');
+      // 照片有 credit（作者、授權）時列出姓名標示；沒有時照舊附上 LINE 讓人回報
+      var credits = list.filter(function (x) { return x.credit; }).map(function (x) {
+        var k = x.credit;
+        return '<a href="' + esc(k.source) + '" target="_blank" rel="noopener">' + esc(k.by) + '</a>（<a href="' + esc(k.licenseUrl) + '" target="_blank" rel="noopener license">' + esc(k.license) + '</a>）';
+      });
+      note.innerHTML = esc(noteText) + (credits.length ? credits.join('、') + '。'
+        : (c.line ? ' <a href="' + c.lineUrl + '" target="_blank" rel="noopener">LINE ' + esc(c.line) + '</a>' : ''));
     }
     box.hidden = false;
     if (grid) grid.classList.add('has-cover');
