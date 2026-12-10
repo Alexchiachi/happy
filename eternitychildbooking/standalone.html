@@ -638,7 +638,7 @@ a.cv:hover { text-decoration: underline; }
     <h1 data-i18n="brand.name">永恆之子整椎中心</h1>
     <p class="lead" data-i18n="hero.desc">量子整骨 · 體雕塑身 · 整椎正骨 · 按摩推拿 · 醫美整骨</p>
     <div class="hero-notice">
-      <span aria-hidden="true">🗓</span><span data-i18n="hero.notice">預約時間須為七天之後</span>
+      <span aria-hidden="true">🗓</span><span data-i18n="hero.notice">最快可預約隔天</span>
     </div>
     <div class="hero-actions">
       <a class="btn btn-primary" href="#booking" data-i18n="hero.cta">開始預約</a>
@@ -937,7 +937,7 @@ const CONFIG = {
   /* 版本標記：會顯示在頁尾右下角，用來確認線上跑的是不是最新版。
      ★ 改版時，這裡和 index.html 裡四個 ?v= 要一起改成同一個數字，
        否則瀏覽器會繼續沿用快取裡的舊檔案。 */
-  version: '2.3',
+  version: '2.4',
 
   /* 中心收件信箱：預約明細會寄到這裡 */
   email: 'ahanamita88888888@gmail.com',
@@ -1012,9 +1012,10 @@ const CONFIG = {
   /* 時段起始間隔（分鐘） */
   slotStep: 30,
 
-  /* 最早可預約：今天起 leadDays 天之後。
+  /* 最早可預約：今天起 leadDays 天之後（1＝隔天，不接受當日預約）。
+     「今天」以台北時間為準，海外客人也不會因為時差約到當天。
      若要改回「幾個月之後」，把 leadDays 設為 0 並填 leadMonths。 */
-  leadDays: 7,
+  leadDays: 1,
   leadMonths: 0,
 
   /* 最晚可預約：今天起幾個月內 */
@@ -1090,7 +1091,7 @@ const I18N = {
     'hero.tagline': '全球化線上預約系統',
     'hero.desc': '量子整骨 · 體雕塑身 · 整椎正骨 · 按摩推拿 · 醫美整骨',
     'hero.cta': '開始預約',
-    'hero.notice': '預約時間須為七天之後',
+    'hero.notice': '最快可預約隔天',
 
     'step.1': '選擇項目',
     'step.2': '選擇時間',
@@ -1226,7 +1227,7 @@ const I18N = {
     'info.contact.address': '地址',
     'footer.terms': '本中心保留最終解釋權',
     'rules.title': '預約須知',
-    'rules.1': '所有預約須為當日起七天之後的時段。',
+    'rules.1': '預約最快從隔天開始，不接受當日預約。',
     'rules.2': '週日僅開放上午時段，且限初診預約。',
     'rules.3': '週四營業至 17:00，最後一個時段須於 17:00 前結束。',
     'rules.4': '請於送出預約的當天完成匯款，逾期預約將自動釋出。',
@@ -1272,7 +1273,7 @@ const I18N = {
     'hero.tagline': 'Global Online Booking',
     'hero.desc': 'Quantum Bone Alignment · Body Sculpting · Spinal Correction · Massage & Tui Na · Aesthetic Bone Sculpting',
     'hero.cta': 'Book an Appointment',
-    'hero.notice': 'Appointments must be made at least seven days in advance',
+    'hero.notice': 'Appointments can be booked from tomorrow onward',
 
     'step.1': 'Service',
     'step.2': 'Date & Time',
@@ -1408,7 +1409,7 @@ const I18N = {
     'info.contact.address': 'Address',
     'footer.terms': 'The centre reserves the right of final interpretation',
     'rules.title': 'Booking Terms',
-    'rules.1': 'All appointments must be at least seven days from today.',
+    'rules.1': 'Appointments can be booked from the next day onward; same-day bookings are not accepted.',
     'rules.2': 'Sundays are morning-only and reserved for first visits.',
     'rules.3': 'Thursday closes at 17:00; the last session must end by then.',
     'rules.4': 'Please complete the bank transfer on the day you book — unpaid slots are released.',
@@ -1454,7 +1455,7 @@ const I18N = {
     'hero.tagline': 'グローバル・オンライン予約',
     'hero.desc': '量子整骨 · ボディメイク · 脊椎矯正 · マッサージ推拿 · 美容整骨',
     'hero.cta': '予約をはじめる',
-    'hero.notice': 'ご予約は7日先以降の日時に限ります',
+    'hero.notice': 'ご予約は翌日以降から承ります',
 
     'step.1': 'メニュー',
     'step.2': '日時',
@@ -1590,7 +1591,7 @@ const I18N = {
     'info.contact.address': '住所',
     'footer.terms': '本規約の最終的な解釈は当センターに帰属します',
     'rules.title': 'ご予約の注意事項',
-    'rules.1': 'ご予約は本日から7日以降の日時に限ります。',
+    'rules.1': 'ご予約は翌日以降の日時に限ります。当日のご予約はお受けできません。',
     'rules.2': '日曜日は午前のみ・初診の方限定です。',
     'rules.3': '木曜日は17:00までの営業で、最終枠は17:00までに終了します。',
     'rules.4': 'ご予約送信当日にお振込みをお願いいたします。未入金の枠は解除されます。',
@@ -1636,7 +1637,7 @@ const I18N = {
     'hero.tagline': '글로벌 온라인 예약',
     'hero.desc': '퀀텀 정골 · 바디 스컬프팅 · 척추 교정 · 마사지 추나 · 미용 정골',
     'hero.cta': '예약 시작하기',
-    'hero.notice': '예약은 7일 이후 일정만 가능합니다',
+    'hero.notice': '예약은 내일부터 가능합니다',
 
     'step.1': '시술 선택',
     'step.2': '날짜·시간',
@@ -1772,7 +1773,7 @@ const I18N = {
     'info.contact.address': '주소',
     'footer.terms': '본 약관의 최종 해석 권한은 센터에 있습니다',
     'rules.title': '예약 안내',
-    'rules.1': '모든 예약은 오늘로부터 7일 이후 일정만 가능합니다.',
+    'rules.1': '예약은 다음 날부터 가능하며, 당일 예약은 받지 않습니다.',
     'rules.2': '일요일은 오전에만 운영하며 초진 고객만 예약할 수 있습니다.',
     'rules.3': '목요일은 17:00까지 영업하며 마지막 시술은 17:00 전에 종료됩니다.',
     'rules.4': '예약 신청 당일에 이체를 완료해 주세요. 미입금 시간은 자동으로 해제됩니다.',
@@ -1818,7 +1819,7 @@ const I18N = {
     'hero.tagline': 'الحجز الإلكتروني',
     'hero.desc': 'تقويم العظام الكمي · تنسيق القوام · تصحيح العمود الفقري · المساج والتوينا · تقويم العظام التجميلي',
     'hero.cta': 'ابدأ الحجز',
-    'hero.notice': 'يجب أن يكون الحجز بعد سبعة أيام من اليوم على الأقل',
+    'hero.notice': 'يمكن الحجز ابتداءً من اليوم التالي',
     'step.1': 'الخدمة',
     'step.2': 'التاريخ والوقت',
     'step.3': 'بياناتك',
@@ -1942,7 +1943,7 @@ const I18N = {
     'info.contact.address': 'العنوان',
     'footer.terms': 'يحتفظ المركز بحق التفسير النهائي',
     'rules.title': 'شروط الحجز',
-    'rules.1': 'يجب أن يكون كل حجز بعد سبعة أيام من اليوم على الأقل.',
+    'rules.1': 'يمكن الحجز ابتداءً من اليوم التالي، ولا تُقبل الحجوزات في اليوم نفسه.',
     'rules.2': 'الأحد صباحاً فقط ومخصص للزيارات الأولى.',
     'rules.3': 'الخميس يُغلق الساعة 17:00، وآخر جلسة تنتهي قبل ذلك.',
     'rules.4': 'يرجى إتمام الحوالة في نفس يوم الحجز — الأوقات غير المدفوعة تُعاد للحجز.',
@@ -2097,7 +2098,14 @@ const I18N = {
     return addMonths(base, CONFIG.leadMonths || 0);
   }
   function maxDate() { return addMonths(startOfToday(), CONFIG.windowMonths); }
-  function startOfToday() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  /* 「今天」以中心所在時區（tzOffsetHours，台北 UTC+8）的日期為準。
+     用客人手機的日期的話，美國客人晚上打開時台北已經是隔天，會約到台北的當天。 */
+  function startOfToday() {
+    const n = new Date();
+    if (typeof CONFIG.tzOffsetHours !== 'number') return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    const t = new Date(n.getTime() + CONFIG.tzOffsetHours * 3600 * 1000);
+    return new Date(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
+  }
 
   function formatDate(k) {
     const d = fromKey(k);

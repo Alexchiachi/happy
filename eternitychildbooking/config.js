@@ -8,7 +8,7 @@ const CONFIG = {
   /* 版本標記：會顯示在頁尾右下角，用來確認線上跑的是不是最新版。
      ★ 改版時，這裡和 index.html 裡四個 ?v= 要一起改成同一個數字，
        否則瀏覽器會繼續沿用快取裡的舊檔案。 */
-  version: '2.3',
+  version: '2.4',
 
   /* 中心收件信箱：預約明細會寄到這裡 */
   email: 'ahanamita88888888@gmail.com',
@@ -83,9 +83,10 @@ const CONFIG = {
   /* 時段起始間隔（分鐘） */
   slotStep: 30,
 
-  /* 最早可預約：今天起 leadDays 天之後。
+  /* 最早可預約：今天起 leadDays 天之後（1＝隔天，不接受當日預約）。
+     「今天」以台北時間為準，海外客人也不會因為時差約到當天。
      若要改回「幾個月之後」，把 leadDays 設為 0 並填 leadMonths。 */
-  leadDays: 7,
+  leadDays: 1,
   leadMonths: 0,
 
   /* 最晚可預約：今天起幾個月內 */

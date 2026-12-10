@@ -111,7 +111,14 @@
     return addMonths(base, CONFIG.leadMonths || 0);
   }
   function maxDate() { return addMonths(startOfToday(), CONFIG.windowMonths); }
-  function startOfToday() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  /* 「今天」以中心所在時區（tzOffsetHours，台北 UTC+8）的日期為準。
+     用客人手機的日期的話，美國客人晚上打開時台北已經是隔天，會約到台北的當天。 */
+  function startOfToday() {
+    const n = new Date();
+    if (typeof CONFIG.tzOffsetHours !== 'number') return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    const t = new Date(n.getTime() + CONFIG.tzOffsetHours * 3600 * 1000);
+    return new Date(t.getUTCFullYear(), t.getUTCMonth(), t.getUTCDate());
+  }
 
   function formatDate(k) {
     const d = fromKey(k);
