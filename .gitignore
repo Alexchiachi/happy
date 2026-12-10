@@ -19,3 +19,6 @@ eternitychildbooking/artifact.html
 # tools/build_site.sh 的產出
 _site/
 node_modules/
+
+# eternitychildbooking/build.sh 的產出
+_eternitychild/

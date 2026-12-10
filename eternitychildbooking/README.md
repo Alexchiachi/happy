@@ -46,11 +46,29 @@ eternitychildbooking/
 
 ---
 
-## 快速上線（GitHub Pages）
+## 網址與部署
 
-1. 在 repo 的 **Settings → Pages** 選擇 `Deploy from a branch`，分支選 `main`、資料夾選 `/ (root)`。
-2. 網址即為：`https://<帳號>.github.io/<repo>/eternitychildbooking/`
-3. 想指定語言時可加參數，例如日文版 `.../eternitychildbooking/?lang=ja`（方便貼給不同國家的客人）。
+正式網址：**https://eternitychild.daoissimple.com/**
+（備用：`https://eternitychild.jianchiachi.workers.dev/`，子網域出問題時可以先用它）
+
+這是替客戶做的網站，刻意跟大道至簡品牌站**分開部署**：品牌站怎麼改版、搬家，
+這個網址都不受影響。
+
+| 檔案 | 用途 |
+|:---|:---|
+| `wrangler.jsonc` | Cloudflare Worker `eternitychild` 的設定（只有靜態檔案，綁 `eternitychild.daoissimple.com`） |
+| `build.sh` | 白名單：把要公開的檔案組到 `../_eternitychild/`，說明文件與 `google/`、`wordpress/` 不上網站 |
+| `.github/workflows/eternitychild.yml` | 合併到 `main` 且動到這個資料夾時自動部署 |
+
+改檔案的流程跟以前一樣：改完合併到 `main`，一兩分鐘後網站就更新。
+`assets/` 裡的照片會全部帶上；只有在資料夾最上層新增網頁或程式檔時，才需要加進 `build.sh` 的白名單。
+
+想指定語言時可加參數，例如日文版 `https://eternitychild.daoissimple.com/?lang=ja`
+（方便貼給不同國家的客人）。
+
+> 舊網址 `alexchiachi.github.io/happy/eternitychildbooking/` 與
+> `daoissimple.com/eternitychildbooking/` 目前仍是完整的預約頁（頁首已用 canonical
+> 指向新網址），確認新網址正常後會改成自動轉址。
 
 > `standalone.html` 是把 HTML／CSS／JS 全部合併好的單一檔案，
 > 直接用瀏覽器開就能用，也可以整份寄給別人或上傳到任何網頁空間。
@@ -62,7 +80,7 @@ eternitychildbooking/
 
 `manual.html` 是寫給非技術人員的操作說明：日常收單流程、六種常見的修改步驟、
 出問題時的症狀對照表、名詞解釋。上線後的網址是
-`https://<帳號>.github.io/<repo>/eternitychildbooking/manual.html`。
+`https://eternitychild.daoissimple.com/manual`。
 
 **改動系統時請一併更新這份手冊**，否則它會變成誤導人的說明書。
 手冊頁尾標有對應的網站版本，改版時記得同步。

@@ -10,7 +10,7 @@
 | 雲南好物選購頁（設計稿） | https://alexchiachi.github.io/happy/shop/ |
 | 內耗熵值檢測 | https://alexchiachi.github.io/happy/inner-flow/ |
 | 幸福餐桌｜高階主管三階段課程 | https://executive-table.jianchiachi.workers.dev/ |
-| 永恆之子整椎中心線上預約 | https://alexchiachi.github.io/happy/eternitychildbooking/ |
+| 永恆之子整椎中心線上預約（獨立部署，見 `eternitychildbooking/README.md`） | https://eternitychild.daoissimple.com/ |
 
 - 靜態頁面由 GitHub Pages 發布（`.github/workflows/pages.yml`，白名單）。
 - 表單、訂單、寄信與管理頁在 Cloudflare Workers（`executive-table/worker/`，設定在 `wrangler.jsonc`）。

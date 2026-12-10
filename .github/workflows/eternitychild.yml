@@ -1,0 +1,52 @@
+name: Deploy eternitychild booking to Cloudflare
+
+# 永恆之子整椎中心預約系統的獨立網址：https://eternitychild.daoissimple.com/
+# （eternitychildbooking/wrangler.jsonc）。與品牌站 daoissimple-site 分開部署，
+# 品牌站改版不會影響這個網址。
+# 用的是 worker.yml、site.yml 的同一組 Secrets（Jianchiachi 帳號）：
+#   CLOUDFLARE_API_TOKEN   Jianchiachi 帳號的 API Token
+#   CLOUDFLARE_ACCOUNT_ID  Jianchiachi 帳號 ID
+#
+# 只在 main 部署：第一次部署會在 daoissimple.com 建立 eternitychild 子網域的 DNS 紀錄。
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'eternitychildbooking/**'
+      - '.github/workflows/eternitychild.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: eternitychild-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 檢查 Secrets
+        run: |
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || { echo "::error::缺少 GitHub Secret CLOUDFLARE_API_TOKEN"; exit 1; }
+          [ -n "$CLOUDFLARE_ACCOUNT_ID" ] || { echo "::error::缺少 GitHub Secret CLOUDFLARE_ACCOUNT_ID"; exit 1; }
+
+      - name: 組出要發布的檔案
+        run: eternitychildbooking/build.sh
+
+      - name: 部署
+        run: |
+          npx --yes wrangler@4 deploy --config eternitychildbooking/wrangler.jsonc
+          {
+            echo "### 已部署預約系統"
+            echo
+            echo "https://eternitychild.daoissimple.com/"
+            echo "備用：https://eternitychild.jianchiachi.workers.dev/"
+          } >> "$GITHUB_STEP_SUMMARY"

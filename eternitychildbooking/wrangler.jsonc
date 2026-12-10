@@ -1,0 +1,19 @@
+{
+  // 永恆之子整椎中心預約系統的獨立網址（與大道至簡品牌站分開部署）。
+  // 只有靜態檔案，沒有 Worker 程式；檔案由 build.sh 組到 ../_eternitychild。
+  // 部署：.github/workflows/eternitychild.yml（合併到 main 且動到這個資料夾時自動執行）。
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "eternitychild",
+  "compatibility_date": "2026-09-01",
+  "assets": {
+    "directory": "../_eternitychild",
+    "html_handling": "auto-trailing-slash"
+  },
+  // custom_domain 會在第一次部署時自動建立 DNS 紀錄與 HTTPS 憑證（daoissimple.com 在同一個帳號）。
+  "routes": [
+    { "pattern": "eternitychild.daoissimple.com", "custom_domain": true }
+  ],
+  // 備用網址 eternitychild.jianchiachi.workers.dev：子網域還沒生效時可以先用它測試。
+  "workers_dev": true,
+  "observability": { "enabled": true }
+}
