@@ -51,7 +51,7 @@ mkdir "$OUT/happytable"
 cp happytable/*.html "$OUT/happytable/"
 
 # 其他對外使用中的網頁：內耗熵值檢測、課程頁舊網址、永恆之子整椎中心預約系統
-cp -r inner-flow executive-table eternitychildbooking "$OUT/"
+cp -r inner-flow executive-table eternitychildbooking taiwan-xin "$OUT/"
 cp inner-flow.html "$OUT/"
 
 # 年數（首頁證據區塊的「14 年」）：<span data-since="2012">…</span> 填成「今年 − 2012」，以台灣時間的年份為準。
