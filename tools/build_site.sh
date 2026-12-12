@@ -50,6 +50,10 @@ cp -r en "$OUT/"
 mkdir "$OUT/happytable"
 cp happytable/*.html "$OUT/happytable/"
 
+# 幸福好朋友：同頻好友介紹（預覽中，內容待簡家旗與本人確認）
+mkdir "$OUT/friends"
+cp friends/*.html "$OUT/friends/"
+
 # 其他對外使用中的網頁：內耗熵值檢測、課程頁舊網址、永恆之子整椎中心預約系統
 cp -r inner-flow executive-table eternitychildbooking "$OUT/"
 cp inner-flow.html "$OUT/"
